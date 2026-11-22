@@ -59,6 +59,31 @@ block content
 										autocomplete="username",
 										autofocus
 									)
+								if requireName
+									-
+										const givenName = {
+											id: 'registrationFirstName',
+											name: 'first_name',
+											autocomplete: 'given-name',
+										}
+										const familyName = {
+											id: 'registrationLastName',
+											name: 'last_name',
+											autocomplete: 'family-name',
+										}
+										const nameFields = familyNameFirst ? [familyName, givenName] : [givenName, familyName]
+									.row.gx-3.align-items-end
+										each field in nameFields
+											.col-6.form-group.form-group-ds
+												label(for=field.id) #{translate(field.name)}
+												input.form-control.form-control-ds.form-control-lg(
+													id=field.id
+													type='text'
+													name=field.name
+													autocomplete=field.autocomplete
+													maxlength=maxNameLength
+													required
+												)
 								if showPasswordField
 									.form-group.form-group-ds
 										label(for='passwordField') #{translate("password")}

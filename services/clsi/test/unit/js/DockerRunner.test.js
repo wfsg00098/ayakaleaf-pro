@@ -594,6 +594,53 @@ describe('DockerRunner', () => {
     })
   })
 
+  describe('_getContainerOptions image policy', () => {
+    beforeEach(ctx => {
+      ctx.Settings.clsi.docker.seccomp_profile = 'custom-seccomp'
+      ctx.Settings.clsi.docker.apparmor_profile = 'custom-apparmor'
+    })
+
+    it('keeps the restricted policy for regular images', ctx => {
+      const options = ctx.DockerRunner._getContainerOptions(
+        ['mock'],
+        ctx.image,
+        { ...ctx.volumes },
+        42000,
+        ctx.env,
+        ctx.compileGroup,
+        null
+      )
+
+      expect(options.NetworkDisabled).to.equal(true)
+      expect(options.HostConfig.NetworkMode).to.be.undefined
+      expect(options.HostConfig.CapDrop).to.deep.equal(['ALL'])
+      expect(options.HostConfig.SecurityOpt).to.deep.equal([
+        'no-new-privileges',
+        'seccomp=custom-seccomp',
+        'apparmor=custom-apparmor',
+      ])
+    })
+
+    it('uses the bridge policy for texlive_windows_bridge images', ctx => {
+      const options = ctx.DockerRunner._getContainerOptions(
+        ['mock'],
+        'example.com/texlive_windows_bridge:2025.1',
+        { ...ctx.volumes },
+        42000,
+        ctx.env,
+        ctx.compileGroup,
+        null
+      )
+
+      expect(options.NetworkDisabled).to.equal(false)
+      expect(options.HostConfig.NetworkMode).to.equal('host')
+      expect(options.HostConfig.CapDrop).to.be.undefined
+      expect(options.HostConfig.SecurityOpt).to.deep.equal([
+        'apparmor=docker-default',
+      ])
+    })
+  })
+
   describe('_runAndWaitForContainer', () => {
     beforeEach(ctx => {
       ctx.options = {

@@ -39,6 +39,7 @@ const CONVERTED_LINE = /^Converted .+ to PDF$/gm
  * binary in a single container invocation.
  *
  * @param {string} projectId
+ * @param {string} userId
  * @param {string} cacheProjectDir absolute path to the project's cache dir
  * @param {string[]} relativePaths file names within cacheProjectDir to convert
  * @param {Record<string, number>} stats
@@ -47,6 +48,7 @@ const CONVERTED_LINE = /^Converted .+ to PDF$/gm
  */
 export async function convertPngFilesInCacheDir(
   projectId,
+  userId,
   cacheProjectDir,
   relativePaths,
   stats,
@@ -65,7 +67,12 @@ export async function convertPngFilesInCacheDir(
       cacheProjectDir,
       Settings.png2pdfImage,
       Settings.conversionTimeoutSeconds * 1000,
-      {},
+      {
+        OVERLEAF_PROJECT_ID: projectId,
+        OVERLEAF_USER_ID: userId || '',
+        project_id: projectId,
+        user_id: userId || '',
+      },
       'png2pdf',
       null
     )

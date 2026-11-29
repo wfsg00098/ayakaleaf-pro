@@ -203,6 +203,10 @@ describe('HistoryResourceWriter', function () {
       expect(ctx.downloadUrlToFile.callCount).to.equal(1)
       expect(ctx.downloadUrlToFile.getCall(0).args[5]).to.equal(ctx.cacheKey)
       expect(ctx.convertPng.calledOnce).to.equal(true)
+      expect(ctx.convertPng.firstCall.args.slice(0, 2)).to.deep.equal([
+        ctx.projectId,
+        ctx.userId,
+      ])
       expect(ctx.commitConversion.calledOnce).to.equal(true)
 
       // Sync 3: already attempted -> not converted again (attempt-once).

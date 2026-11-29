@@ -76,6 +76,7 @@ describe('Png2Pdf', function () {
       const timings = {}
       await ctx.Png2Pdf.convertPngFilesInCacheDir(
         'project-1',
+        'user-1',
         '/cache/dir',
         ['a.tmp', 'b.tmp'],
         stats,
@@ -88,7 +89,12 @@ describe('Png2Pdf', function () {
         '/cache/dir',
         'mock-png2pdf-image',
         60 * 1000,
-        {},
+        {
+          OVERLEAF_PROJECT_ID: 'project-1',
+          OVERLEAF_USER_ID: 'user-1',
+          project_id: 'project-1',
+          user_id: 'user-1',
+        },
         'png2pdf',
         null
       )
@@ -107,6 +113,7 @@ describe('Png2Pdf', function () {
       const stats = {}
       await ctx.Png2Pdf.convertPngFilesInCacheDir(
         'project-1',
+        'user-1',
         '/cache/dir',
         ['a.tmp', 'b.tmp'],
         stats,
@@ -122,6 +129,7 @@ describe('Png2Pdf', function () {
       const timings = {}
       await ctx.Png2Pdf.convertPngFilesInCacheDir(
         'project-1',
+        'user-1',
         '/cache/dir',
         ['a.tmp'],
         stats,
@@ -143,6 +151,7 @@ describe('Png2Pdf', function () {
       await expect(
         ctx.Png2Pdf.convertPngFilesInCacheDir(
           'project-1',
+          'user-1',
           '/cache/dir',
           ['a.tmp'],
           stats,

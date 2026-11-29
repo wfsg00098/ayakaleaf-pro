@@ -12,6 +12,12 @@ describe('CompileManager', () => {
   beforeEach(async ctx => {
     ctx.projectId = 'project-id-123'
     ctx.userId = '1234'
+    ctx.env = {
+      OVERLEAF_PROJECT_ID: ctx.projectId,
+      OVERLEAF_USER_ID: ctx.userId,
+      project_id: ctx.projectId,
+      user_id: ctx.userId,
+    }
     ctx.resources = 'mock-resources'
     ctx.outputFiles = [
       {
@@ -280,9 +286,6 @@ describe('CompileManager', () => {
           compile: 'initial',
         },
       }
-      ctx.env = {
-        OVERLEAF_PROJECT_ID: ctx.projectId,
-      }
     })
 
     describe('when the project is locked', () => {
@@ -491,7 +494,7 @@ describe('CompileManager', () => {
               CHKTEX_OPTIONS: '-nall -e9 -e10 -w15 -w16',
               CHKTEX_EXIT_ON_ERROR: 1,
               CHKTEX_ULIMIT_OPTIONS: '-t 5 -v 64000',
-              OVERLEAF_PROJECT_ID: ctx.projectId,
+              ...ctx.env,
             },
             compileGroup: ctx.compileGroup,
             stopOnFirstError: ctx.request.stopOnFirstError,
@@ -677,7 +680,7 @@ describe('CompileManager', () => {
             ctx.compileDir,
             ctx.Settings.clsi.docker.image,
             60000,
-            {},
+            ctx.env,
             'synctex'
           )
         })
@@ -744,7 +747,7 @@ describe('CompileManager', () => {
             ctx.outputDir,
             'image',
             60000,
-            {},
+            ctx.env,
             'synctex-output'
           )
         })
@@ -786,7 +789,7 @@ describe('CompileManager', () => {
             ctx.compileDir,
             customImageName,
             60000,
-            {},
+            ctx.env,
             'synctex'
           )
         })
@@ -826,7 +829,7 @@ describe('CompileManager', () => {
             ctx.compileDir,
             ctx.Settings.clsi.docker.image,
             60000,
-            {}
+            ctx.env
           )
         })
 
@@ -864,7 +867,7 @@ describe('CompileManager', () => {
             ctx.compileDir,
             customImageName,
             60000,
-            {}
+            ctx.env
           )
         })
       })
@@ -895,7 +898,7 @@ describe('CompileManager', () => {
         ctx.compileDir,
         ctx.image,
         ctx.timeout,
-        {}
+        ctx.env
       )
     })
 

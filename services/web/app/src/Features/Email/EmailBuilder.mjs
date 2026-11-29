@@ -7,6 +7,7 @@ import BaseEmailLayout from './Layouts/BaseEmailLayout.mjs'
 import SpamSafe from './SpamSafe.mjs'
 import ctaEmailBody from './Bodies/cta-email.mjs'
 import NoCTAEmailBody from './Bodies/NoCTAEmailBody.mjs'
+import { formatUserName } from '../User/UserName.mjs'
 
 function _emailBodyPlainText(content, opts, ctaEmail) {
   let emailBody = `${content.greeting(opts, true)}`
@@ -357,12 +358,20 @@ templates.projectInvite = ctaTemplate({
 templates.verifyEmailToJoinTeam = ctaTemplate({
   subject(opts) {
     return `${opts.reminder ? 'Reminder: ' : ''}${_.escape(
-      _formatUserNameAndEmail(opts.inviter, 'A collaborator')
+      _formatUserNameAndEmail(
+        opts.inviter,
+        'A collaborator',
+        opts.languageCode
+      )
     )} has invited you to join a group subscription on ${settings.appName}`
   },
   title(opts) {
     return `${opts.reminder ? 'Reminder: ' : ''}${_.escape(
-      _formatUserNameAndEmail(opts.inviter, 'A collaborator')
+      _formatUserNameAndEmail(
+        opts.inviter,
+        'A collaborator',
+        opts.languageCode
+      )
     )} has invited you to join a group subscription on ${settings.appName}`
   },
   message(opts) {
@@ -383,14 +392,22 @@ templates.verifyEmailToJoinManagedUsers = ctaTemplate({
     return `${
       opts.reminder ? 'Reminder: ' : ''
     }You’ve been invited by ${_.escape(
-      _formatUserNameAndEmail(opts.inviter, 'a collaborator')
+      _formatUserNameAndEmail(
+        opts.inviter,
+        'a collaborator',
+        opts.languageCode
+      )
     )} to join an ${settings.appName} group subscription.`
   },
   title(opts) {
     return `${
       opts.reminder ? 'Reminder: ' : ''
     }You’ve been invited by ${_.escape(
-      _formatUserNameAndEmail(opts.inviter, 'a collaborator')
+      _formatUserNameAndEmail(
+        opts.inviter,
+        'a collaborator',
+        opts.languageCode
+      )
     )} to join an ${settings.appName} group subscription.`
   },
   message(opts) {
@@ -407,7 +424,7 @@ templates.verifyEmailToJoinManagedUsers = ctaTemplate({
 
     return [
       `<b>User accounts in this group are managed by ${_.escape(
-        _formatUserNameAndEmail(opts.admin, 'an admin')
+        _formatUserNameAndEmail(opts.admin, 'an admin', opts.languageCode)
       )}</b>`,
       `If you accept, you’ll transfer the management of your ${settings.appName} account to the owner of the group subscription, who will then have admin rights over your account and control over your stuff.`,
       `If you have personal projects in your ${settings.appName} account that you want to keep separate, that’s not a problem. You can set up another account under a personal email address and change the ownership of your personal projects to the new account. Find out how to ${changeProjectOwnerLink}.`,
@@ -429,14 +446,22 @@ templates.inviteNewUserToJoinManagedUsers = ctaTemplate({
     return `${
       opts.reminder ? 'Reminder: ' : ''
     }You’ve been invited by ${_.escape(
-      _formatUserNameAndEmail(opts.inviter, 'a collaborator')
+      _formatUserNameAndEmail(
+        opts.inviter,
+        'a collaborator',
+        opts.languageCode
+      )
     )} to join an ${settings.appName} group subscription.`
   },
   title(opts) {
     return `${
       opts.reminder ? 'Reminder: ' : ''
     }You’ve been invited by ${_.escape(
-      _formatUserNameAndEmail(opts.inviter, 'a collaborator')
+      _formatUserNameAndEmail(
+        opts.inviter,
+        'a collaborator',
+        opts.languageCode
+      )
     )} to join an ${settings.appName} group subscription.`
   },
   message(opts) {
@@ -445,7 +470,7 @@ templates.inviteNewUserToJoinManagedUsers = ctaTemplate({
   secondaryMessage(opts) {
     return [
       `<b>User accounts in this group are managed by ${_.escape(
-        _formatUserNameAndEmail(opts.admin, 'an admin')
+        _formatUserNameAndEmail(opts.admin, 'an admin', opts.languageCode)
       )}.</b>`,
       `If you accept, the owner of the group subscription will have admin rights over your account and control over your stuff.`,
       `<b>What is ${settings.appName}?</b>`,
@@ -589,7 +614,9 @@ templates.groupSSODisabled = ctaTemplate({
 
 templates.surrenderAccountForManagedUsers = ctaTemplate({
   subject(opts) {
-    const admin = _.escape(_formatUserNameAndEmail(opts.admin, 'an admin'))
+    const admin = _.escape(
+      _formatUserNameAndEmail(opts.admin, 'an admin', opts.languageCode)
+    )
 
     const toGroupName = opts.groupName ? ` to ${opts.groupName}` : ''
 
@@ -600,7 +627,9 @@ templates.surrenderAccountForManagedUsers = ctaTemplate({
     } account${toGroupName}`
   },
   title(opts) {
-    const admin = _.escape(_formatUserNameAndEmail(opts.admin, 'an admin'))
+    const admin = _.escape(
+      _formatUserNameAndEmail(opts.admin, 'an admin', opts.languageCode)
+    )
 
     const toGroupName = opts.groupName ? ` to ${opts.groupName}` : ''
 
@@ -611,7 +640,9 @@ templates.surrenderAccountForManagedUsers = ctaTemplate({
     } account${toGroupName}`
   },
   message(opts, isPlainText) {
-    const admin = _.escape(_formatUserNameAndEmail(opts.admin, 'an admin'))
+    const admin = _.escape(
+      _formatUserNameAndEmail(opts.admin, 'an admin', opts.languageCode)
+    )
 
     const managedUsersLink = EmailMessageHelper.displayLink(
       'user account management',
@@ -724,7 +755,11 @@ templates.ownershipTransferConfirmationPreviousOwner = NoCTAEmailTemplate({
   },
   message(opts, isPlainText) {
     const nameAndEmail = _.escape(
-      _formatUserNameAndEmail(opts.newOwner, 'a collaborator')
+      _formatUserNameAndEmail(
+        opts.newOwner,
+        'a collaborator',
+        opts.languageCode
+      )
     )
     const projectName = _.escape(
       SpamSafe.safeProjectName(opts.project.name, 'your project')
@@ -751,7 +786,11 @@ templates.ownershipTransferConfirmationNewOwner = ctaTemplate({
   },
   message(opts, isPlainText) {
     const nameAndEmail = _.escape(
-      _formatUserNameAndEmail(opts.previousOwner, 'A collaborator')
+      _formatUserNameAndEmail(
+        opts.previousOwner,
+        'A collaborator',
+        opts.languageCode
+      )
     )
     const projectName = _.escape(
       SpamSafe.safeProjectName(opts.project.name, 'a project')
@@ -777,7 +816,11 @@ templates.ownershipTransferConfirmationNewOwner = ctaTemplate({
 templates.accessRequest = ctaTemplate({
   subject(opts) {
     const requester = _.escape(
-      _formatUserNameAndEmail(opts.requester, 'A collaborator')
+      _formatUserNameAndEmail(
+        opts.requester,
+        'A collaborator',
+        opts.languageCode
+      )
     )
     const role = opts.privilegeLevel === 'review' ? 'reviewer' : 'editor'
     const projectName = _.escape(
@@ -793,7 +836,11 @@ templates.accessRequest = ctaTemplate({
   },
   message(opts, isPlainText) {
     const requester = _.escape(
-      _formatUserNameAndEmail(opts.requester, 'A collaborator')
+      _formatUserNameAndEmail(
+        opts.requester,
+        'A collaborator',
+        opts.languageCode
+      )
     )
     const role = opts.privilegeLevel === 'review' ? 'reviewer' : 'editor'
     const projectName = _.escape(
@@ -1451,9 +1498,9 @@ templates.domainVerifiedForGroup = NoCTAEmailTemplate({
   },
 })
 
-function _formatUserNameAndEmail(user, placeholder) {
-  if (user.first_name && user.last_name) {
-    const fullName = `${user.first_name} ${user.last_name}`
+function _formatUserNameAndEmail(user, placeholder, languageCode) {
+  const fullName = formatUserName(user, languageCode)
+  if (fullName) {
     if (SpamSafe.isSafeUserName(fullName)) {
       if (SpamSafe.isSafeEmail(user.email)) {
         return `${fullName} (${user.email})`

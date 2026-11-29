@@ -1562,6 +1562,15 @@ describe('EmailBuilder', function () {
       expect(email.html).to.not.contain('undefined')
       expect(email.text).to.not.contain('undefined')
     })
+
+    it('formats the requester name for a Chinese locale', function (ctx) {
+      ctx.opts.languageCode = 'zh-CN'
+      ctx.opts.requester.first_name = '三'
+      ctx.opts.requester.last_name = '张'
+      const email = ctx.EmailBuilder.buildEmail('accessRequest', ctx.opts)
+      expect(email.subject).to.contain('张三 (req@example.com)')
+      expect(email.text).to.contain('张三 (req@example.com)')
+    })
   })
 
   describe('accessRequestGranted', function () {

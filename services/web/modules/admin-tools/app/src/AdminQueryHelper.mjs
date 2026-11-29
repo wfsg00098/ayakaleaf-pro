@@ -46,23 +46,23 @@ export function idMatches(path, term) {
   return computedValueContains({ $toString: `$${path}` }, term)
 }
 
-// A user by any of its emails, by either name, or by the "First Last" the lists
-// show. For the documents of deleted users, prefix is 'user.'
+// Match either display order so names can be pasted from any UI language.
+// For the documents of deleted users, prefix is 'user.'.
 export function nameOrEmailMatches(term, prefix = '') {
   const regex = containing(term)
-  const fullName = {
-    $concat: [
-      { $ifNull: [`$${prefix}first_name`, ''] },
-      ' ',
-      { $ifNull: [`$${prefix}last_name`, ''] },
-    ],
+  const givenName = {
+    $trim: { input: { $ifNull: [`$${prefix}first_name`, ''] } },
+  }
+  const familyName = {
+    $trim: { input: { $ifNull: [`$${prefix}last_name`, ''] } },
   }
   return [
     { [`${prefix}email`]: regex },
     { [`${prefix}emails.email`]: regex },
     { [`${prefix}first_name`]: regex },
     { [`${prefix}last_name`]: regex },
-    computedValueContains(fullName, term),
+    computedValueContains({ $concat: [givenName, ' ', familyName] }, term),
+    computedValueContains({ $concat: [familyName, givenName] }, term),
   ]
 }
 

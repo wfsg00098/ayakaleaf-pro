@@ -8,6 +8,7 @@ import {
   putJSON,
 } from '@/infrastructure/fetch-json'
 import useAsync from '@/shared/hooks/use-async'
+import { formatUserName } from '@/shared/utils/user-name'
 import OLTable, { TableContainer } from '@/shared/components/ol/ol-table'
 import OLButton from '@/shared/components/ol/ol-button'
 import OLFormSelect from '@/shared/components/ol/ol-form-select'
@@ -71,8 +72,7 @@ function MembersTab({
       .catch(() => {})
   }
 
-  const nameOf = (member: Member) =>
-    [member.firstName, member.lastName].filter(Boolean).join(' ')
+  const nameOf = (member: Member) => formatUserName(member)
 
   const removeMember = (member: Member): Action => ({
     key: 'member-remove',

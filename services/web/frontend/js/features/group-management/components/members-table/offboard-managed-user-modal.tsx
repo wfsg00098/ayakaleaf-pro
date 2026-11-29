@@ -19,6 +19,7 @@ import OLFormControl from '@/shared/components/ol/ol-form-control'
 import OLFormLabel from '@/shared/components/ol/ol-form-label'
 import OLFormSelect from '@/shared/components/ol/ol-form-select'
 import { sendMB } from '@/infrastructure/event-tracking'
+import { formatUserName } from '@/shared/utils/user-name'
 
 type OffboardManagedUserModalProps = {
   user: User
@@ -43,9 +44,7 @@ export default function OffboardManagedUserModal({
   const { isLoading, isSuccess, runAsync } = useAsync()
 
   const otherMembers = allMembers.filter(u => u._id !== user._id && !u.invite)
-  const userFullName = user.last_name
-    ? `${user.first_name || ''} ${user.last_name || ''}`
-    : user.first_name
+  const userFullName = formatUserName(user)
 
   const shouldEnableDeleteUserButton =
     suppliedEmail === user.email && !!selectedRecipientId

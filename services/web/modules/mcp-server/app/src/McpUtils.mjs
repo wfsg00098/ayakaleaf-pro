@@ -1,9 +1,11 @@
 import { setTimeout } from 'timers/promises'
+import Settings from '@overleaf/settings'
 import { z, zz } from '../../../../app/src/infrastructure/Validation.mjs'
 import { RateLimiter } from '../../../../app/src/infrastructure/RateLimiter.mjs'
 import RedisWrapper from '../../../../app/src/infrastructure/RedisWrapper.mjs'
 import AuthorizationManager from '../../../../app/src/Features/Authorization/AuthorizationManager.mjs'
 import DocumentUpdaterHandler from '../../../../app/src/Features/DocumentUpdater/DocumentUpdaterHandler.mjs'
+import { formatUserName } from '../../../../app/src/Features/User/UserName.mjs'
 
 export const filePath = zz
   .filepath()
@@ -26,7 +28,7 @@ export const pullHint = projectId =>
 // Who wrote, changed or resolved: name and email, as the editor shows them
 export function person(user) {
   if (!user?.email) return null
-  const name = [user.first_name, user.last_name].filter(Boolean).join(' ')
+  const name = formatUserName(user, Settings.i18n.defaultLng || 'en')
   return name ? `${name} <${user.email}>` : user.email
 }
 

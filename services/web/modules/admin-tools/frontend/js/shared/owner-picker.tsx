@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { useCombobox } from 'downshift'
 import { getJSON } from '@/infrastructure/fetch-json'
 import { debugConsole } from '@/utils/debugging'
+import { formatUserName } from '@/shared/utils/user-name'
 import MaterialIcon from '@/shared/components/material-icon'
 import { OLDropdownItem as DropdownItem } from '@/shared/components/ol/ol-dropdown-menu'
 import OLFormLabel from '@/shared/components/ol/ol-form-label'
@@ -21,7 +22,7 @@ const SEARCH_DELAY_MS = 200
 const OPTIONS_SHOWN = 10
 
 const displayName = (user: OwnerOption) => {
-  const name = [user.firstName, user.lastName].filter(Boolean).join(' ')
+  const name = formatUserName(user)
   return name ? `${name} <${user.email}>` : user.email
 }
 

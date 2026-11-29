@@ -5,6 +5,7 @@ import useWaitForI18n from '@/shared/hooks/use-wait-for-i18n'
 import useBookmarkableTabSet from '@/shared/hooks/use-bookmarkable-tabset'
 import withErrorBoundary from '@/infrastructure/error-boundary'
 import { GenericErrorBoundaryFallback } from '@/shared/components/generic-error-boundary-fallback'
+import { formatUserName } from '@/shared/utils/user-name'
 import OLIconButton from '@/shared/components/ol/ol-icon-button'
 import OLTooltip from '@/shared/components/ol/ol-tooltip'
 import OLRow from '@/shared/components/ol/ol-row'
@@ -41,7 +42,7 @@ function AdminProjectPage() {
   })
   const ownerKey = owner?.id ?? ownerId
   const ownerName =
-    [owner?.firstName, owner?.lastName].filter(Boolean).join(' ') ||
+    (owner && formatUserName(owner)) ||
     owner?.email ||
     // expired or purged, as the review panel names it
     t('deleted_user')

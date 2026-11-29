@@ -19,6 +19,7 @@ import TpdsUpdateSender from '../ThirdPartyDataStore/TpdsUpdateSender.mjs'
 import SplitTestHandler from '../SplitTests/SplitTestHandler.mjs'
 import SplitTestUserGetter from '../SplitTests/SplitTestUserGetter.mjs'
 import ClsiCacheManager from '../Compile/ClsiCacheManager.mjs'
+import { formatUserName } from '../User/UserName.mjs'
 import crypto from 'node:crypto'
 
 const { ObjectId } = mongodb
@@ -86,10 +87,15 @@ async function createProjectFromSnippet(ownerId, projectName, docLines) {
   return project
 }
 
-async function createBasicProject(ownerId, projectName) {
+async function createBasicProject(ownerId, projectName, languageCode) {
   const project = await _createBlankProject(ownerId, projectName)
 
-  const docLines = await _buildTemplate('mainbasic.tex', ownerId, projectName)
+  const docLines = await _buildTemplate(
+    'mainbasic.tex',
+    ownerId,
+    projectName,
+    languageCode
+  )
   await _createRootDoc(project, ownerId, docLines)
 
   AnalyticsManager.recordEventForUserInBackground(ownerId, 'project-created', {
@@ -164,13 +170,19 @@ async function populateClsiCacheForExampleProject(
   return projectId
 }
 
-async function createExampleProject(ownerId, projectName, attributes = {}) {
+async function createExampleProject(
+  ownerId,
+  projectName,
+  attributes = {},
+  languageCode
+) {
   const project = await _createBlankProject(ownerId, projectName, attributes)
 
   const { fileEntries, docEntries } = await _addExampleProjectFiles(
     ownerId,
     projectName,
-    project
+    project,
+    languageCode
   )
   await populateClsiCacheForExampleProject(
     ownerId,
@@ -186,18 +198,25 @@ async function createExampleProject(ownerId, projectName, attributes = {}) {
   return project
 }
 
-async function _addExampleProjectFiles(ownerId, projectName, project) {
+async function _addExampleProjectFiles(
+  ownerId,
+  projectName,
+  project,
+  languageCode
+) {
   const mainDocLines = await _buildTemplate(
     `${templateProjectDir}/main.tex`,
     ownerId,
-    projectName
+    projectName,
+    languageCode
   )
   const rootDoc = await _createRootDoc(project, ownerId, mainDocLines)
 
   const bibDocLines = await _buildTemplate(
     `${templateProjectDir}/sample.bib`,
     ownerId,
-    projectName
+    projectName,
+    languageCode
   )
   const bibDoc = await ProjectEntityUpdateHandler.promises.addDoc(
     project._id,
@@ -321,7 +340,12 @@ async function _createRootDoc(project, ownerId, docLines) {
   }
 }
 
-async function _buildTemplate(templateName, userId, projectName) {
+async function _buildTemplate(
+  templateName,
+  userId,
+  projectName,
+  languageCode
+) {
   const user = await User.findById(userId, 'first_name last_name')
 
   const templatePath = path.join(
@@ -332,6 +356,7 @@ async function _buildTemplate(templateName, userId, projectName) {
   const data = {
     project_name: projectName,
     user,
+    author_name: formatUserName(user, languageCode),
     year: new Date().getUTCFullYear(),
     month: MONTH_NAMES[new Date().getUTCMonth()],
   }

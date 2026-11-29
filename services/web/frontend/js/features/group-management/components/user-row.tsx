@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { User } from '../../../../../types/group-management/user'
 import OLFormCheckbox from '@/shared/components/ol/ol-form-checkbox'
 import MaterialIcon from '@/shared/components/material-icon'
+import { formatUserName } from '@/shared/utils/user-name'
 
 type GroupMemberRowProps = {
   user: User
@@ -47,9 +48,7 @@ export default function UserRow({
         )}
       </td>
       <td>{user.email}</td>
-      <td className="cell-name">
-        {user.first_name} {user.last_name}
-      </td>
+      <td className="cell-name">{formatUserName(user)}</td>
       <td className="cell-last-active">
         {user.last_active_at
           ? moment(user.last_active_at).format('Do MMM YYYY')

@@ -19,12 +19,15 @@ import useEventListener from '@/shared/hooks/use-event-listener'
 import { debugConsole } from '@/utils/debugging'
 import { getHueForUserId } from '@/shared/utils/colors'
 import { useEditorOpenDocContext } from '@/features/ide-react/context/editor-open-doc-context'
+import { formatUserName } from '@/shared/utils/user-name'
 
 export type OnlineUser = {
   id: string
   user_id: string
   email: string
   name: string
+  first_name?: string
+  last_name?: string
   initial?: string
   doc_id?: string
   doc?: Doc | null
@@ -99,13 +102,21 @@ export const OnlineUsersProvider: FC<React.PropsWithChildren> = ({
           decoratedUser.doc = findDocEntityById(fileTreeData, docId)
         }
 
+        const localizedName = formatUserName(user)
+        if (localizedName) {
+          decoratedUser.name = localizedName
+        }
+
         // If the user's name is empty use their email as display name
         // Otherwise they're probably an anonymous user
-        if (user.name === null || user.name.trim().length === 0) {
+        if (
+          decoratedUser.name === null ||
+          decoratedUser.name.trim().length === 0
+        ) {
           decoratedUser.name = user.email ? user.email.trim() : 'Anonymous'
         }
 
-        decoratedUser.initial = user.name?.[0]
+        decoratedUser.initial = decoratedUser.name?.[0]
         if (!decoratedUser.initial || decoratedUser.initial === ' ') {
           decoratedUser.initial = '?'
         }
@@ -120,7 +131,7 @@ export const OnlineUsersProvider: FC<React.PropsWithChildren> = ({
           onlineUserCursorHighlights[docId] = []
         }
         onlineUserCursorHighlights[docId].push({
-          label: user.name,
+          label: decoratedUser.name,
           cursor: {
             row: user.row,
             column: user.column,
@@ -181,7 +192,9 @@ export const OnlineUsersProvider: FC<React.PropsWithChildren> = ({
               id: user.client_id,
               user_id: user.user_id,
               email: user.email,
-              name: `${user.first_name} ${user.last_name}`,
+              first_name: user.first_name,
+              last_name: user.last_name,
+              name: formatUserName(user),
               doc_id: user.cursorData?.doc_id,
               row: user.cursorData?.row,
               column: user.cursorData?.column,

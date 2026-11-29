@@ -24,7 +24,7 @@ function parseTemplatesQuery(query) {
 }
 
 // The gallery's /api/templates tells no owners and stops at 50 a page
-async function getTemplateList(rawQuery) {
+async function getTemplateList(rawQuery, languageCode) {
   const query = parseTemplatesQuery(rawQuery)
   // the gallery's search: the markdown sources, the rendered fields hold HTML
   const regex = containing(query.search)
@@ -38,7 +38,10 @@ async function getTemplateList(rawQuery) {
     sortBy([query.sort], query.order),
     query
   )
-  const owner = await AdminUserListManager.ownersOf(rows.map(row => row.owner))
+  const owner = await AdminUserListManager.ownersOf(
+    rows.map(row => row.owner),
+    { languageCode }
+  )
   return {
     total,
     page,

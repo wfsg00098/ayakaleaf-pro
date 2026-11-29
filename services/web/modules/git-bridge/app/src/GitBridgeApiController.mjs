@@ -21,6 +21,7 @@ import ProjectEntityHandler from '../../../../app/src/Features/Project/ProjectEn
 import FileTypeManager from '../../../../app/src/Features/Uploads/FileTypeManager.mjs'
 import EditorController from '../../../../app/src/Features/Editor/EditorController.mjs'
 import Errors from '../../../../app/src/Features/Errors/Errors.js'
+import { formatUserName } from '../../../../app/src/Features/User/UserName.mjs'
 
 /**
  * GET /api/v0/docs/:project_id
@@ -57,7 +58,9 @@ async function getDoc(req, res, next) {
     if (userId) {
         const user = await UserGetter.promises.getUser(userId, { email: 1, first_name: 1, last_name: 1 })
         const user_email = user?.email
-        const user_name = user ? `${user.first_name} ${user.last_name}` : undefined
+        const user_name = user
+          ? formatUserName(user, req.language)
+          : undefined
 
         // logger.info({ user_email, user_name }, 'Found user info for latest snapshot')
 
@@ -133,7 +136,9 @@ async function getSavedVers(req, res, next) {
       if (userId) {
         const user = await UserGetter.promises.getUser(userId, { email: 1, first_name: 1, last_name: 1 })
         const user_email = user?.email
-        const user_name = user ? `${user.first_name} ${user.last_name}` : undefined
+        const user_name = user
+          ? formatUserName(user, req.language)
+          : undefined
         label.user = {
           email: user_email,
           name: user_name,

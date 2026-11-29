@@ -12,6 +12,7 @@ import OLTooltip from '@/shared/components/ol/ol-tooltip'
 import OLTag from '@/shared/components/ol/ol-tag'
 import MaterialIcon from '@/shared/components/material-icon'
 import classnames from 'classnames'
+import { formatUserName } from '@/shared/utils/user-name'
 
 type ManagedUserRowProps = {
   user: User
@@ -83,7 +84,7 @@ export default function MemberRow({
           'text-muted': user.invite,
         })}
       >
-        {user.first_name} {user.last_name}
+        {formatUserName(user)}
       </td>
       <td
         className={classnames('cell-last-active', {

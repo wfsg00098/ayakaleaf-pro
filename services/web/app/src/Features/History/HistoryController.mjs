@@ -18,6 +18,7 @@ import settings from '@overleaf/settings'
 /** @type {any} */
 import SessionManager from '../Authentication/SessionManager.mjs'
 import UserGetter from '../User/UserGetter.mjs'
+import { formatUserName } from '../User/UserName.mjs'
 /** @type {any} */
 import ProjectGetter from '../Project/ProjectGetter.mjs'
 import Errors from '../Errors/Errors.js'
@@ -494,7 +495,7 @@ async function getLabels(req, res, next) {
   let labels = await fetchJson(
     `${settings.apis.project_history.url}/project/${projectId}/labels`
   )
-  labels = await _enrichLabels(labels)
+  labels = await _enrichLabels(labels, req.language)
 
   res.json(labels)
 }
@@ -541,18 +542,19 @@ async function createLabel(req, res, next) {
       json: { comment, version, user_id: userId },
     }
   )
-  label = await _enrichLabel(label)
+  label = await _enrichLabel(label, req.language)
 
   res.json(label)
 }
 
 /**
  * @param {any} label
+ * @param {string} [languageCode]
  */
-async function _enrichLabel(label) {
+async function _enrichLabel(label, languageCode) {
   const newLabel = Object.assign({}, label)
   if (!label.user_id) {
-    newLabel.user_display_name = _displayNameForUser(null)
+    newLabel.user_display_name = _displayNameForUser(null, languageCode)
     return newLabel
   }
 
@@ -561,14 +563,15 @@ async function _enrichLabel(label) {
     last_name: 1,
     email: 1,
   })
-  newLabel.user_display_name = _displayNameForUser(user)
+  newLabel.user_display_name = _displayNameForUser(user, languageCode)
   return newLabel
 }
 
 /**
  * @param {any} labels
+ * @param {string} [languageCode]
  */
-async function _enrichLabels(labels) {
+async function _enrichLabels(labels, languageCode) {
   if (!labels || !labels.length) {
     return []
   }
@@ -596,7 +599,7 @@ async function _enrichLabels(labels) {
   labels.forEach(
     /** @param {any} label */ label => {
       const user = users.get(label.user_id)
-      label.user_display_name = _displayNameForUser(user)
+      label.user_display_name = _displayNameForUser(user, languageCode)
     }
   )
   return labels
@@ -604,18 +607,16 @@ async function _enrichLabels(labels) {
 
 /**
  * @param {any} user
+ * @param {string} [languageCode]
  */
-function _displayNameForUser(user) {
+function _displayNameForUser(user, languageCode) {
   if (user == null) {
     return 'Anonymous'
   }
   if (user.name) {
     return user.name
   }
-  let name = [user.first_name, user.last_name]
-    .filter(n => n != null)
-    .join(' ')
-    .trim()
+  let name = formatUserName(user, languageCode)
   if (name === '') {
     name = user.email.split('@')[0]
   }

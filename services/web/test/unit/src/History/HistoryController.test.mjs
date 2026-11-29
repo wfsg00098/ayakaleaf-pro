@@ -570,6 +570,33 @@ describe('HistoryController', function () {
       ctx.res.json.should.have.been.calledWith(ctx.labels)
     })
 
+    it('formats label authors for the request language', async function (ctx) {
+      ctx.labels = [
+        { id: 'label-1', comment: 'a label', user_id: ctx.user_id },
+      ]
+      ctx.fetchJson.resolves(ctx.labels)
+      ctx.UserGetter.promises = {
+        getUsers: sinon.stub().resolves([
+          {
+            _id: ctx.user_id,
+            first_name: '三',
+            last_name: '张',
+            email: 'user@example.com',
+          },
+        ]),
+      }
+      ctx.req = {
+        params: { Project_id: ctx.project_id },
+        language: 'zh-CN',
+      }
+
+      await ctx.HistoryController.getLabels(ctx.req, ctx.res, ctx.next)
+
+      expect(ctx.res.json.firstCall.args[0][0].user_display_name).to.equal(
+        '张三'
+      )
+    })
+
     it('rejects a malformed Project_id without calling the history api', async function (ctx) {
       ctx.req = { params: { Project_id: 'not-an-object-id' } }
       await ctx.HistoryController.getLabels(ctx.req, ctx.res, ctx.next)

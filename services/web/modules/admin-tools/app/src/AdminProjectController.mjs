@@ -35,11 +35,17 @@ async function projectsPage(req, res) {
 }
 
 async function projectsJson(req, res) {
-  sendFresh(res, await AdminProjectManager.getSiteProjectList(req.query))
+  sendFresh(
+    res,
+    await AdminProjectManager.getSiteProjectList(req.query, req.language)
+  )
 }
 
 async function templatesJson(req, res) {
-  sendFresh(res, await AdminTemplateManager.getTemplateList(req.query))
+  sendFresh(
+    res,
+    await AdminTemplateManager.getTemplateList(req.query, req.language)
+  )
 }
 
 async function deleteTemplate(req, res) {
@@ -54,7 +60,8 @@ async function deleteTemplate(req, res) {
 
 async function projectPage(req, res) {
   const adminProject = await AdminProjectManager.getProjectPage(
-    idParam(req, 'projectId')
+    idParam(req, 'projectId'),
+    req.language
   )
   res.render(PROJECT_VIEW, {
     title: 'user_management',

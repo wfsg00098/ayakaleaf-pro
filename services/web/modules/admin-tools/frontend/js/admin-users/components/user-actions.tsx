@@ -8,6 +8,7 @@ import {
   postJSON,
 } from '@/infrastructure/fetch-json'
 import useAsync from '@/shared/hooks/use-async'
+import { formatUserName } from '@/shared/utils/user-name'
 import { CopyToClipboard } from '@/shared/components/copy-to-clipboard'
 import OLButton from '@/shared/components/ol/ol-button'
 import OLIconButton from '@/shared/components/ol/ol-icon-button'
@@ -65,8 +66,7 @@ export const waitsForActivation = (user: AdminUser) =>
 
 // a user in the confirm modal: the name (or the email) and the email
 export const userSubject = (user: AdminUser) => ({
-  title:
-    [user.firstName, user.lastName].filter(Boolean).join(' ') || user.email,
+  title: formatUserName(user) || user.email,
   detail: user.email,
 })
 
@@ -466,9 +466,7 @@ export function CreateUserButton({ onDone }: { onDone: () => void }) {
       })
     )
       .then(({ user }) => {
-        const title =
-          [form.firstName.trim(), form.lastName.trim()].filter(Boolean).join(' ') ||
-          user.email
+        const title = formatUserName(form) || user.email
         setForm({ email: '', firstName: '', lastName: '', isAdmin: false, isExternal: false })
         onDone()
         // an SSO account has no link: it logs in through SSO

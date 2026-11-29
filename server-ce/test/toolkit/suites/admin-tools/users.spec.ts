@@ -156,10 +156,12 @@ describe('access', function () {
 
 describe('finding accounts', function () {
   const ada = email('ada')
+  const chineseUser = email('chinese-name')
 
   before(function () {
     login(ADMIN_EMAIL)
     createAccount(ada, 'Ada', 'Lovelace')
+    createAccount(chineseUser, '晓明', '欧阳')
   })
 
   beforeEach(function () {
@@ -195,6 +197,13 @@ describe('finding accounts', function () {
     row(ada).findByRole('link', { name: 'Ada Lovelace' }).click()
     cy.location('pathname').should('match', /^\/admin\/user\/[0-9a-f]{24}$/)
     cy.get('.admin-panel-user-header').should('contain.text', 'Ada Lovelace')
+  })
+
+  it('finds a user by their full name in either display order', function () {
+    search('欧阳晓明')
+    row(chineseUser).should('exist')
+    search('晓明 欧阳')
+    row(chineseUser).should('exist')
   })
 
   it('says when nothing matches', function () {

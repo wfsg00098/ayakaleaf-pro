@@ -1013,6 +1013,8 @@ describe('WebsocketController', function () {
           ctx.populatedCursorData = {
             doc_id: ctx.doc_id,
             id: ctx.client.publicId,
+            first_name: ctx.first_name,
+            last_name: ctx.last_name,
             name: `${ctx.first_name} ${ctx.last_name}`,
             row: ctx.row,
             column: ctx.column,
@@ -1084,6 +1086,8 @@ describe('WebsocketController', function () {
           ctx.populatedCursorData = {
             doc_id: ctx.doc_id,
             id: ctx.client.publicId,
+            first_name: ctx.first_name,
+            last_name: '',
             name: `${ctx.first_name}`,
             row: ctx.row,
             column: ctx.column,
@@ -1141,6 +1145,36 @@ describe('WebsocketController', function () {
       })
     })
 
+    describe('with an all-Han user name', function () {
+      it('uses family-name-first order in the fallback display name', async function (ctx) {
+        ctx.client.ol_context = {
+          project_id: ctx.project_id,
+          first_name: '三',
+          last_name: '张',
+          email: 'zhang@example.com',
+          user_id: 'user-id-zhang',
+        }
+
+        await new Promise((resolve, reject) => {
+          ctx.WebsocketController.updateClientPosition(
+            ctx.client,
+            ctx.update,
+            err => (err ? reject(err) : resolve())
+          )
+        })
+
+        expect(ctx.WebsocketLoadBalancer.emitToRoom).to.have.been.calledWith(
+          ctx.project_id,
+          'clientTracking.clientUpdated',
+          sinon.match({
+            first_name: '三',
+            last_name: '张',
+            name: '张三',
+          })
+        )
+      })
+    })
+
     describe('with a logged in user who has no first_name set', function () {
       beforeEach(async function (ctx) {
         await new Promise((resolve, reject) => {
@@ -1155,6 +1189,8 @@ describe('WebsocketController', function () {
           ctx.populatedCursorData = {
             doc_id: ctx.doc_id,
             id: ctx.client.publicId,
+            first_name: '',
+            last_name: ctx.last_name,
             name: `${ctx.last_name}`,
             row: ctx.row,
             column: ctx.column,
@@ -1238,6 +1274,8 @@ describe('WebsocketController', function () {
             doc_id: ctx.doc_id,
             id: ctx.client.publicId,
             user_id: ctx.user_id,
+            first_name: '',
+            last_name: '',
             name: '',
             row: ctx.row,
             column: ctx.column,

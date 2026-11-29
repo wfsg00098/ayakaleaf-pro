@@ -22,6 +22,7 @@ describe('CollaboratorsController', function () {
   beforeEach(async function (ctx) {
     ctx.res = new MockResponse(vi)
     ctx.req = new MockRequest(vi)
+    ctx.req.language = 'zh-CN'
 
     ctx.user = { _id: new ObjectId(), email: 'user@example.com' }
     ctx.projectId = new ObjectId()
@@ -837,7 +838,11 @@ describe('CollaboratorsController', function () {
       await new Promise(r => setImmediate(r))
       expect(ctx.EmailHandler.promises.sendEmail).to.have.been.calledWith(
         'accessRequest',
-        sinon.match({ to: 'owner@example.com', privilegeLevel: 'readAndWrite' })
+        sinon.match({
+          to: 'owner@example.com',
+          privilegeLevel: 'readAndWrite',
+          languageCode: 'zh-CN',
+        })
       )
     })
 

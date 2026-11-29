@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { getJSON } from '../../../infrastructure/fetch-json'
 import useAbortController from '../../../shared/hooks/use-abort-controller'
 import { Contact } from '../utils/types'
+import { formatUserName } from '@/shared/utils/user-name'
 
 export function useUserContacts() {
   const [loading, setLoading] = useState(true)
@@ -28,9 +29,7 @@ function buildContact(contact: Omit<Contact, 'name' | 'display'>): Contact {
   // the name is not just the default "email prefix as first name"
   const hasName = contact.last_name || contact.first_name !== emailPrefix
 
-  const name = hasName
-    ? [contact.first_name, contact.last_name].filter(Boolean).join(' ')
-    : ''
+  const name = hasName ? formatUserName(contact) : ''
 
   return {
     ...contact,

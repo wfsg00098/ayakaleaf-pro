@@ -5,6 +5,7 @@ import useWaitForI18n from '@/shared/hooks/use-wait-for-i18n'
 import useBookmarkableTabSet from '@/shared/hooks/use-bookmarkable-tabset'
 import withErrorBoundary from '@/infrastructure/error-boundary'
 import { GenericErrorBoundaryFallback } from '@/shared/components/generic-error-boundary-fallback'
+import { formatUserName } from '@/shared/utils/user-name'
 import OLRow from '@/shared/components/ol/ol-row'
 import OLCol from '@/shared/components/ol/ol-col'
 import UserActions from '../admin-users/components/user-actions'
@@ -34,7 +35,7 @@ function AdminUserPage() {
     editing: editingTab === key,
     onEditingChange: (editing: boolean) => setEditingTab(editing ? key : null),
   })
-  const name = [user.firstName, user.lastName].filter(Boolean).join(' ')
+  const name = formatUserName(user)
 
   const auditLogTab = {
     key: 'audit-logs',

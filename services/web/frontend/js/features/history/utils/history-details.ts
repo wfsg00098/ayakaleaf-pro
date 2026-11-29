@@ -1,12 +1,10 @@
 import { User } from '../services/types/shared'
 import { LoadedUpdate, ProjectOp, Version } from '../services/types/update'
 import { Selection } from '../services/types/selection'
+import { formatUserName as formatNameForLocale } from '@/shared/utils/user-name'
 
 export const formatUserName = (user: User) => {
-  let name = [user.first_name, user.last_name]
-    .filter(n => n != null)
-    .join(' ')
-    .trim()
+  let name = formatNameForLocale(user)
   if (name === '') {
     name = user.email.split('@')[0]
   }

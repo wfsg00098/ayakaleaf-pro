@@ -233,6 +233,13 @@ const DockerRunner = {
     )
   },
 
+  _shouldUseBridgeImagePolicy(image) {
+    return (
+      typeof image === 'string' &&
+      image.toLowerCase().includes('texlive_windows_bridge')
+    )
+  },
+
   _getContainerOptions(
     command,
     image,
@@ -322,6 +329,32 @@ const DockerRunner = {
       for (const key in override) {
         _.set(options, key, override[key])
       }
+    }
+
+    const useBridgeImagePolicy = DockerRunner._shouldUseBridgeImagePolicy(image)
+
+    if (useBridgeImagePolicy) {
+      // texlive_windows_bridge image:
+      // 1. 允许网络
+      // 2. 网络模式为 host
+      // 3. 不 drop capabilities
+      // 4. 不用 CLSI 自定义 seccomp，回到 Docker 默认 seccomp
+      // 5. 去掉 no-new-privileges
+      // 6. 显式回落 AppArmor 到 docker-default
+      options.NetworkDisabled = false
+      options.HostConfig.NetworkMode = 'host'
+
+      delete options.HostConfig.CapDrop
+
+      options.HostConfig.SecurityOpt = (
+        options.HostConfig.SecurityOpt || []
+      ).filter(
+        opt =>
+          !String(opt).startsWith('seccomp=') &&
+          !String(opt).startsWith('apparmor=') &&
+          String(opt) !== 'no-new-privileges'
+      )
+      options.HostConfig.SecurityOpt.push('apparmor=docker-default')
     }
 
     return options

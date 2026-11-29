@@ -62,6 +62,15 @@ function getOutputDir(projectId, userId) {
   return Path.join(Settings.path.outputDir, getCompileName(projectId, userId))
 }
 
+function getContainerEnv(projectId, userId) {
+  return {
+    OVERLEAF_PROJECT_ID: projectId,
+    OVERLEAF_USER_ID: userId || '',
+    project_id: projectId,
+    user_id: userId || '',
+  }
+}
+
 async function doCompileWithLock(request, stats, timings) {
   const compileDir = getCompileDir(request.project_id, request.user_id)
   request.isInitialCompile =
@@ -170,10 +179,11 @@ async function doCompile(request, stats, timings) {
     'written files to disk'
   )
 
-  // set up environment variables for chktex
-  let env = {
-    OVERLEAF_PROJECT_ID: request.project_id,
-  }
+  // Pass the project and user identities through to the compile container.
+  // This must remain mutable because image variants can contribute additional
+  // environment variables below.
+  let env = getContainerEnv(request.project_id, request.user_id)
+
   if (Settings.texliveOpenoutAny && Settings.texliveOpenoutAny !== '') {
     // override default texlive openout_any environment variable
     env.openout_any = Settings.texliveOpenoutAny
@@ -646,13 +656,14 @@ async function _runSynctex(projectId, userId, command, opts) {
         }
       }
       try {
+        const env = getContainerEnv(projectId, userId)
         const { stdout } = await CommandRunner.promises.run(
           compileName,
           command,
           directory,
           imageName || defaultImageName,
           timeout,
-          {},
+          env,
           compileGroup,
           null
         )
@@ -756,13 +767,14 @@ async function wordcount(projectId, userId, filename, image, request) {
   }
 
   try {
+    const env = getContainerEnv(projectId, userId)
     const { stdout } = await CommandRunner.promises.run(
       compileName,
       command,
       compileDir,
       image,
       timeout,
-      {},
+      env,
       compileGroup,
       null
     )

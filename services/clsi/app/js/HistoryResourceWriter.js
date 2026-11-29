@@ -746,6 +746,7 @@ export async function syncResourcesToDisk(
     try {
       await Png2Pdf.convertPngFilesInCacheDir(
         projectId,
+        userId,
         cacheDir,
         pngFilesToConvert.map(f => Path.relative(cacheDir, f.conversionPath)),
         stats,

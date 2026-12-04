@@ -224,7 +224,7 @@ async function listDeletedProjects(scope, query) {
     ? null
     : await AdminUserListManager.ownersOf(
         rows.map(row => row.ownerId),
-        query.search
+        { search: query.search, languageCode: scope.languageCode }
       )
   return {
     ...list,
@@ -253,7 +253,7 @@ async function listProjects(scope, query) {
     ? null
     : await AdminUserListManager.ownersOf(
         rows.map(row => row.owner_ref),
-        query.search
+        { search: query.search, languageCode: scope.languageCode }
       )
   return {
     ...list,
@@ -290,9 +290,10 @@ function getUserProjectList(ownerId, rawQuery) {
 
 // Every project of the site (/admin/project), as a user's Projects tab; a
 // search also matches the owner's name or email
-async function getSiteProjectList(rawQuery) {
+async function getSiteProjectList(rawQuery, languageCode) {
   const query = parseProjectsQuery(rawQuery)
-  return getProjectList(await siteScope(query), query)
+  const scope = await siteScope(query)
+  return getProjectList({ ...scope, languageCode }, query)
 }
 
 // ---- a project's page ----
@@ -392,7 +393,7 @@ async function getMembers(projectId) {
   }
 }
 
-async function getProjectPage(projectId) {
+async function getProjectPage(projectId, languageCode) {
   const project = await Project.findById(projectId, PROJECT_FIELDS)
     .lean()
     .exec()
@@ -435,10 +436,10 @@ async function getProjectPage(projectId) {
   if (!deletedProject) throw new Errors.NotFoundError('project not found')
   const { deleterData } = deletedProject
   // the owner and the deleter can be deleted users too, as in the list
-  const personOf = await AdminUserListManager.ownersOf([
-    deleterData.deletedProjectOwnerId,
-    deleterData.deleterId,
-  ])
+  const personOf = await AdminUserListManager.ownersOf(
+    [deleterData.deletedProjectOwnerId, deleterData.deleterId],
+    { languageCode }
+  )
   const owner = personOf(deleterData.deletedProjectOwnerId)
   const deleter = personOf(deleterData.deleterId)
   return {

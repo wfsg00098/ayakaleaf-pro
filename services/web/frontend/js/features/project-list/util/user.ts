@@ -1,6 +1,7 @@
 import { UserRef } from '../../../../../types/project/dashboard/api'
 import { Subscription } from '../../../../../types/project/dashboard/subscription'
 import getMeta from '@/utils/meta'
+import { formatUserName } from '@/shared/utils/user-name'
 
 export function getUserName(user: UserRef) {
   if (user?.id === getMeta('ol-user_id')) {
@@ -8,10 +9,11 @@ export function getUserName(user: UserRef) {
   }
 
   if (user) {
-    const { firstName, lastName, email } = user
+    const { email } = user
+    const name = formatUserName(user)
 
-    if (firstName || lastName) {
-      return [firstName, lastName].filter(n => n != null).join(' ')
+    if (name) {
+      return name
     }
 
     if (email) {

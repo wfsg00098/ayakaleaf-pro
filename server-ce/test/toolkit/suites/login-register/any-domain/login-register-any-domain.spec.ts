@@ -10,8 +10,8 @@ import { postRegister } from '../../../../helpers/register'
 describe('register open to any domain with an activation email', function () {
   it('shows only the email field', function () {
     cy.visit('/register')
-    cy.findByLabelText('email')
-    cy.findByLabelText('password').should('not.exist')
+    cy.findByLabelText('Email')
+    cy.findByLabelText('Password').should('not.exist')
     cy.findByRole('button', { name: 'Create account' })
   })
 
@@ -43,7 +43,7 @@ describe('register open to any domain with an activation email', function () {
   it('rejects an invalid email', function () {
     postRegister({ email: 'not-an-email' }).then(response => {
       expect(response.status).to.equal(400)
-      expect(response.body.message.text).to.equal('email not valid')
+      expect(response.body.message.text).to.equal('Email address is invalid')
     })
   })
 })

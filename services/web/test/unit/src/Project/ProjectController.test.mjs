@@ -561,6 +561,7 @@ describe('ProjectController', function () {
       i18n: {
         translate() {},
       },
+      language: 'zh-CN',
       ip: '192.170.18.1',
       capabilitySet: new Set(['chat']),
     }
@@ -873,7 +874,7 @@ describe('ProjectController', function () {
         ctx.req.body.template = 'example'
         ctx.res.json = json => {
           ctx.ProjectCreationHandler.promises.createExampleProject
-            .calledWith(ctx.user._id, ctx.projectName)
+            .calledWith(ctx.user._id, ctx.projectName, {}, 'zh-CN')
             .should.equal(true)
           ctx.ProjectCreationHandler.promises.createBasicProject.called.should.equal(
             false
@@ -892,7 +893,7 @@ describe('ProjectController', function () {
             false
           )
           ctx.ProjectCreationHandler.promises.createBasicProject
-            .calledWith(ctx.user._id, ctx.projectName)
+            .calledWith(ctx.user._id, ctx.projectName, 'zh-CN')
             .should.equal(true)
           resolve()
         }

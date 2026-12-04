@@ -16,6 +16,7 @@ import { useUserContext } from '@/shared/context/user-context'
 import { useFocusTrap } from '../../hooks/use-focus-trap'
 import TemplateFormFields from '../form/template-form-fields'
 import type { Template } from '../../../types/template'
+import { formatUserName } from '@/shared/utils/user-name'
 
 
 interface ManageTemplateModalContentProps {
@@ -41,7 +42,7 @@ export default function ManageTemplateModalContent({
 
   const [template, setTemplate] = useState<Partial<Template>>({
     name: projectName,
-    authorMD: `${user.first_name} ${user.last_name}`.trim(),
+    authorMD: formatUserName(user),
   })
   const [override, setOverride] = useState(false)
   const [titleConflict, setTitleConflict] = useState(false)

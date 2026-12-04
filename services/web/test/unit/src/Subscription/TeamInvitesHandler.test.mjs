@@ -237,11 +237,39 @@ describe('TeamInvitesHandler', function () {
       expect(ctx.subscription.teamInvites).to.deep.include(invite)
     })
 
+    it('formats an all-Han inviter name family-name first', async function (ctx) {
+      ctx.manager.first_name = '三'
+      ctx.manager.last_name = '张'
+      const invite = await ctx.TeamInvitesHandler.promises.createInvite(
+        ctx.manager._id,
+        ctx.subscription,
+        'John.Snow@example.com'
+      )
+
+      expect(invite.inviterName).to.eq('张三 (daenerys@example.com)')
+    })
+
+    it('uses request language for a transliterated inviter name', async function (ctx) {
+      ctx.manager.first_name = 'Ming'
+      ctx.manager.last_name = 'Zhang'
+      const invite = await ctx.TeamInvitesHandler.promises.createInvite(
+        ctx.manager._id,
+        ctx.subscription,
+        'John.Snow@example.com',
+        undefined,
+        'zh-CN'
+      )
+
+      expect(invite.inviterName).to.eq('ZhangMing (daenerys@example.com)')
+    })
+
     it('sends an email', async function (ctx) {
       await ctx.TeamInvitesHandler.promises.createInvite(
         ctx.manager._id,
         ctx.subscription,
-        'John.Snow@example.com'
+        'John.Snow@example.com',
+        undefined,
+        'zh-CN'
       )
 
       ctx.EmailHandler.promises.sendEmail
@@ -251,6 +279,7 @@ describe('TeamInvitesHandler', function () {
             to: 'john.snow@example.com',
             inviter: ctx.manager,
             acceptInviteUrl: `http://example.com/subscription/invites/${ctx.newToken}/`,
+            languageCode: 'zh-CN',
           })
         )
         .should.equal(true)

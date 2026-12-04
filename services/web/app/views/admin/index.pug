@@ -1,6 +1,9 @@
 extends ../layout-marketing
 include ../_mixins/bookmarkable_tabset
 
+block vars
+	- themedSitePage = true
+
 block content
 	#main-content.content.content-alt
 		.container
@@ -148,6 +151,6 @@ block content
 															tr
 																td= project.owner_ref.email
 																td= project.name
-																td= moment(project.lastUpdated.toUTCString()).format('Do MMM YYYY, h:mm a') + ' UTC'
+																td= formatUtcDateTime(project.lastUpdated)
 											else
 												p.text-muted No debug projects found

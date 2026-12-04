@@ -343,7 +343,12 @@ async function requestAccess(req, res) {
     accessRequests: true,
   })
   if (isNew) {
-    _notifyOwnerOfAccessRequest(projectId, userId, privilegeLevel).catch(
+    _notifyOwnerOfAccessRequest(
+      projectId,
+      userId,
+      privilegeLevel,
+      req.language
+    ).catch(
       err => {
         logger.error(
           { err, projectId, userId, privilegeLevel },
@@ -406,7 +411,8 @@ async function declineAccessRequest(req, res) {
         projectId,
         userId,
         'declined',
-        privilegeLevel
+        privilegeLevel,
+        req.language
       ).catch(err => {
         logger.error(
           { err, projectId, userId },
@@ -540,7 +546,8 @@ async function grantAccessRequest(req, res) {
         projectId,
         requesterId,
         'granted',
-        privilegeLevel
+        privilegeLevel,
+        req.language
       ).catch(err => {
         logger.error(
           { err, projectId, requesterId, privilegeLevel },
@@ -556,7 +563,8 @@ async function _notifyRequesterOfOutcome(
   projectId,
   requesterId,
   outcome,
-  privilegeLevel
+  privilegeLevel,
+  languageCode
 ) {
   const project = await ProjectGetter.promises.getProject(projectId, {
     _id: 1,
@@ -576,13 +584,15 @@ async function _notifyRequesterOfOutcome(
     project,
     requester,
     privilegeLevel,
+    languageCode,
   })
 }
 
 async function _notifyOwnerOfAccessRequest(
   projectId,
   requesterId,
-  privilegeLevel
+  privilegeLevel,
+  languageCode
 ) {
   const project = await ProjectGetter.promises.getProject(projectId, {
     _id: 1,
@@ -608,6 +618,7 @@ async function _notifyOwnerOfAccessRequest(
     owner,
     requester,
     privilegeLevel,
+    languageCode,
   })
 }
 

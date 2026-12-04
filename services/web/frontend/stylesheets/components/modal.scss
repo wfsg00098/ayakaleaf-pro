@@ -3,7 +3,7 @@
 }
 
 @include theme('default') {
-  .modal:not(.modal-themed) {
+  .modal:not(.modal-themed, .themed-site-page *) {
     // Until we add a dark modal version, all core components in modals should use light theme
     @include light-themed-variables;
     @include light-dropdown-menu;
@@ -22,7 +22,8 @@
     }
   }
 
-  .modal-themed {
+  .modal-themed,
+  &.themed-site-page .modal {
     --bs-modal-color: var(--content-primary-dark);
     --bs-modal-bg: var(--bg-dark-primary);
     --bs-modal-border-color: var(--border-divider-dark);
@@ -39,7 +40,8 @@
     }
   }
 
-  .modal-backdrop-themed {
+  .modal-backdrop-themed,
+  &.themed-site-page .modal-backdrop {
     background-color: var(--neutral-70);
   }
 }

@@ -8,6 +8,7 @@ html(
 	- metadata = metadata || {}
 	- let isWebsiteRedesign = false
 	- let isApplicationPage = false
+	- let themedSitePage = false
 	- let enableIeeeBranding = true
 
 	block entrypointVar
@@ -103,11 +104,23 @@ html(
 			'thin-footer': showThinFooter,
 			'website-redesign': isWebsiteRedesign === true || websiteRedesignOverride,
 			'application-page': isApplicationPage,
+			'themed-site-page': themedSitePage,
 			'red-nav-bar-for-admins': !settings.isDevEnv && hasFeature('saas') && hasAdminAccess(),
 		}
-		data-theme='light'
+		data-theme=themedSitePage && sitePageTheme === 'dark' ? 'default' : 'light'
 		data-initial-theme=initialTheme
 	)
+		if themedSitePage && (!sitePageTheme || sitePageTheme === 'system')
+			script(nonce=scriptNonce).
+				(() => {
+					const preference = window.matchMedia('(prefers-color-scheme: dark)')
+					const applyTheme = () => {
+						document.body.dataset.theme = preference.matches ? 'default' : 'light'
+					}
+					applyTheme()
+					preference.addEventListener('change', applyTheme)
+				})()
+
 		if settings.recaptcha && settings.recaptcha.siteKeyV3
 			script(
 				type='text/javascript'

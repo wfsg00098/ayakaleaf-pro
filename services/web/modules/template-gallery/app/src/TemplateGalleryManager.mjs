@@ -50,12 +50,18 @@ async function deleteTemplate({ templateId, version }) {
   await deleteTemplateAssets(templateId, version, true)
 }
 
-async function createTemplateFromProject({ projectId, userId, templateSource }) {
+async function createTemplateFromProject({
+  projectId,
+  userId,
+  templateSource,
+  languageCode,
+}) {
   validateTemplateInput(templateSource)
   let template = await Template.findOne({ name: templateSource.name }).exec()
 
   if (template && !templateSource.override) {
-    const { canOverride, templateOwnerName } = await canUserOverrideTemplate(template, userId)
+    const { canOverride, templateOwnerName } =
+      await canUserOverrideTemplate(template, userId, languageCode)
 
     return {
       conflict: true,

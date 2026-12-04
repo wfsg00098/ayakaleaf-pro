@@ -8,6 +8,7 @@ import InstitutionsAPI from '../Institutions/InstitutionsAPI.mjs'
 import Features from '../../infrastructure/Features.mjs'
 import FeaturesUpdater from '../Subscription/FeaturesUpdater.mjs'
 import EmailHandler from '../Email/EmailHandler.mjs'
+import { emailText } from '../Email/EmailLocalization.mjs'
 import EmailHelper from '../Helpers/EmailHelper.mjs'
 import Errors from '../Errors/Errors.js'
 import UserAuditLogHandler from './UserAuditLogHandler.mjs'
@@ -37,12 +38,13 @@ async function _sendSecurityAlertPrimaryEmailChanged(
   //   have it, or domain if we don’t, and for each group send to the most recently reconfirmed (or confirmed if never
   //   reconfirmed) address in that group.
   // See #6101.
+  const t = emailText()
   const emailOptions = {
-    actionDescribed: `the primary email address on your account was changed to ${email}`,
-    action: 'change of primary email address',
+    actionDescribed: t`the primary email address on your account was changed to ${email}`,
+    action: t`change of primary email address`,
     message: deleteOldEmail
       ? [
-          `We also removed the previous primary email ${oldEmail} from the account.`,
+          t`We also removed the previous primary email ${oldEmail} from the account.`,
         ]
       : [],
   }

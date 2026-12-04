@@ -39,7 +39,7 @@ export default _.template(`\
 <% } %>
 
 <p style="margin: 0 0 4px 0; font-size: 14px; line-height: 20px; color: ${colors.textMuted};">
-  If the button above does not appear, please copy and paste this link into your browser's address bar:
+  <%= copyLinkText %>
 </p>
 <p style="margin: 0; font-size: 14px; line-height: 20px; word-break: break-all;">
   <a href="<%= ctaURL %>" style="color: ${colors.linkGreen}; text-decoration: none;"><%= ctaURL %></a>

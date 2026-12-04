@@ -1,9 +1,6 @@
-import moment from 'moment'
+import type moment from 'moment'
+import { formatDate } from '../../utils/dates'
 
 export function formatLocalDate(date: moment.MomentInput) {
-  if (date) {
-    return moment(date).format('D MMM YYYY, HH:mm:ss Z')
-  } else {
-    return 'N/A'
-  }
+  return formatDate(date, 'D MMM YYYY, HH:mm:ss Z')
 }

@@ -1,5 +1,5 @@
 import classNames from 'classnames'
-import moment from 'moment'
+import { formatDate } from '@/utils/dates'
 import { useCallback, useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -17,6 +17,7 @@ import OLTable from '@/shared/components/ol/ol-table'
 import OLTag from '@/shared/components/ol/ol-tag'
 
 import getMeta from '@/utils/meta'
+import { formatUserName } from '@/shared/utils/user-name'
 
 import BackButton from './back-button'
 import { useGroupMembersContext } from '../context/group-members-context'
@@ -237,12 +238,10 @@ export default function GroupUsers() {
                         )}
                     </td>
                     <td>{user.email}</td>
-                    <td className="text-nowrap">
-                      {user.first_name} {user.last_name}
-                    </td>
+                    <td className="text-nowrap">{formatUserName(user)}</td>
                     <td className="text-nowrap">
                       {user.last_active_at ? (
-                        moment(user.last_active_at).format('Do MMM YYYY')
+                        formatDate(user.last_active_at, 'Do MMM YYYY')
                       ) : (
                         <OLTag>{t('pending_invite')}</OLTag>
                       )}

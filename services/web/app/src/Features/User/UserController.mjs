@@ -15,6 +15,7 @@ import Errors from '../Errors/Errors.js'
 import HttpErrorHandler from '../Errors/HttpErrorHandler.mjs'
 import OError from '@overleaf/o-error'
 import EmailHandler from '../Email/EmailHandler.mjs'
+import { emailText } from '../Email/EmailLocalization.mjs'
 import UrlHelper from '../Helpers/UrlHelper.mjs'
 import { promisify } from 'node:util'
 import { expressify } from '@overleaf/promise-utils'
@@ -24,10 +25,11 @@ import Modules from '../../infrastructure/Modules.mjs'
 import OneTimeTokenHandler from '../Security/OneTimeTokenHandler.mjs'
 
 async function _sendSecurityAlertClearedSessions(user) {
+  const t = emailText()
   const emailOptions = {
     to: user.email,
-    actionDescribed: `active sessions were cleared on your account ${user.email}`,
-    action: 'active sessions cleared',
+    actionDescribed: t`active sessions were cleared on your account ${user.email}`,
+    action: t`active sessions cleared`,
   }
   try {
     await EmailHandler.promises.sendEmail('securityAlert', emailOptions)
@@ -41,10 +43,11 @@ async function _sendSecurityAlertClearedSessions(user) {
 }
 
 function _sendSecurityAlertPasswordChanged(user) {
+  const t = emailText()
   const emailOptions = {
     to: user.email,
-    actionDescribed: `your password has been changed on your account ${user.email}`,
-    action: 'password changed',
+    actionDescribed: t`your password has been changed on your account ${user.email}`,
+    action: t`password changed`,
   }
   EmailHandler.promises
     .sendEmail('securityAlert', emailOptions)

@@ -1,5 +1,6 @@
 import mongodb from 'mongodb-legacy'
 import EmailHandler from '../Email/EmailHandler.mjs'
+import { emailText } from '../Email/EmailLocalization.mjs'
 import Errors from '../Errors/Errors.js'
 import InstitutionsAPI from '../Institutions/InstitutionsAPI.mjs'
 import NotificationsBuilder from '../Notifications/NotificationsBuilder.mjs'
@@ -173,13 +174,14 @@ async function _addInstitutionEmail(userId, email, providerId, auditLog) {
 }
 
 async function _sendLinkedEmail(userId, providerName, institutionEmail) {
+  const t = emailText()
   const user = await UserGetter.promises.getUser(userId, { email: 1 })
   const emailOptions = {
     to: user.email,
-    actionDescribed: `an Institutional SSO account at ${providerName} was linked to your account ${user.email}`,
-    action: 'institutional SSO account linked',
+    actionDescribed: t`an Institutional SSO account at ${providerName} was linked to your account ${user.email}`,
+    action: t`institutional SSO account linked`,
     message: [
-      `<span style="display:inline-block;padding: 0 20px;width:100%;">Linked: <br/><b>${institutionEmail}</b></span>`,
+      t`<span style="display:inline-block;padding: 0 20px;width:100%;">Linked: <br/><b>${institutionEmail}</b></span>`,
     ],
   }
   EmailHandler.sendEmail('securityAlert', emailOptions, error => {
@@ -190,12 +192,13 @@ async function _sendLinkedEmail(userId, providerName, institutionEmail) {
 }
 
 function _sendUnlinkedEmail(primaryEmail, providerName, institutionEmail) {
+  const t = emailText()
   const emailOptions = {
     to: primaryEmail,
-    actionDescribed: `an Institutional SSO account at ${providerName} was unlinked from your account ${primaryEmail}`,
-    action: 'institutional SSO account no longer linked',
+    actionDescribed: t`an Institutional SSO account at ${providerName} was unlinked from your account ${primaryEmail}`,
+    action: t`institutional SSO account no longer linked`,
     message: [
-      `<span style="display:inline-block;padding: 0 20px;width:100%;">No longer linked: <br/><b>${institutionEmail}</b></span>`,
+      t`<span style="display:inline-block;padding: 0 20px;width:100%;">No longer linked: <br/><b>${institutionEmail}</b></span>`,
     ],
   }
   EmailHandler.sendEmail('securityAlert', emailOptions, error => {

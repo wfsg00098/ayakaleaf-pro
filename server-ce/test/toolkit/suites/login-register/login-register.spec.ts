@@ -129,8 +129,8 @@ describe('register', function () {
 
   it('shows email and password fields', function () {
     cy.visit('/register')
-    cy.findByLabelText('email')
-    cy.findByLabelText('password')
+    cy.findByLabelText('Email')
+    cy.findByLabelText('Password')
     cy.findByRole('button', { name: 'Create account' })
   })
 
@@ -148,8 +148,8 @@ describe('register', function () {
     const email = `new-${uuid()}@example.com`
     waitForRegisterSlot()
     cy.visit('/register')
-    cy.findByLabelText('email').type(email)
-    cy.findByLabelText('password').type(DEFAULT_PASSWORD)
+    cy.findByLabelText('Email').type(email)
+    cy.findByLabelText('Password').type(DEFAULT_PASSWORD)
     cy.findByRole('button', { name: 'Create account' }).click()
     cy.url().should('contain', '/login')
 
@@ -171,18 +171,18 @@ describe('register', function () {
   it('rejects 123456 as too short', function () {
     waitForRegisterSlot()
     cy.visit('/register')
-    cy.findByLabelText('email').type(`weak-${uuid()}@example.com`)
-    cy.findByLabelText('password').type('123456')
+    cy.findByLabelText('Email').type(`weak-${uuid()}@example.com`)
+    cy.findByLabelText('Password').type('123456')
     cy.findByRole('button', { name: 'Create account' }).click()
-    cy.findByText('password is too short')
+    cy.findByText('Password too short, minimum 8.')
     cy.url().should('contain', '/register')
   })
 
   it('rejects a password seen in a data breach', function () {
     waitForRegisterSlot()
     cy.visit('/register')
-    cy.findByLabelText('email').type(`breached-${uuid()}@example.com`)
-    cy.findByLabelText('password').type('qwertyuiop')
+    cy.findByLabelText('Email').type(`breached-${uuid()}@example.com`)
+    cy.findByLabelText('Password').type('qwertyuiop')
     cy.findByRole('button', { name: 'Create account' }).click()
     cy.findByText(/This password has been seen in a data breach/)
     cy.url().should('contain', '/register')
@@ -196,7 +196,7 @@ describe('register', function () {
     }).then(response => {
       expect(response.status).to.equal(400)
       expect(response.body.message.text).to.equal(
-        'password contains part of email address'
+        'Password cannot contain parts of email address.'
       )
     })
   })
@@ -205,7 +205,7 @@ describe('register', function () {
     postRegister({ email: 'not-an-email', password: DEFAULT_PASSWORD }).then(
       response => {
         expect(response.status).to.equal(400)
-        expect(response.body.message.text).to.equal('email not valid')
+        expect(response.body.message.text).to.equal('Email address is invalid')
       }
     )
   })

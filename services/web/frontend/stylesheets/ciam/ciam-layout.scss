@@ -143,6 +143,10 @@
   flex-direction: column;
   gap: var(--ds-spacing-250);
 
+  .ciam-card-separator {
+    border-top-color: var(--border-divider-themed);
+  }
+
   p {
     @include ds-body-sm-regular;
 
@@ -166,6 +170,10 @@
 
   a {
     display: inline-block;
+  }
+
+  img {
+    filter: var(--footer-monochrome-logo-filter, none);
   }
 }
 

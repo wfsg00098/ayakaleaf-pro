@@ -68,7 +68,8 @@ async function createInvite(req, res, next) {
       teamManagerId,
       subscription,
       email,
-      auditLog
+      auditLog,
+      req.language
     )
     return res.json({ user: invitedUserData })
   } catch (err) {

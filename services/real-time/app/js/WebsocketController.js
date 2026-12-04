@@ -36,6 +36,15 @@ const JOIN_DOC_CATCH_UP_AGE = [
   24 * 60 * 60,
 ].map(x => x * 1000)
 
+const HAN_NAME_PART = /^[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+$/
+
+function formatFallbackName(firstName, lastName) {
+  if (HAN_NAME_PART.test(firstName) && HAN_NAME_PART.test(lastName)) {
+    return `${lastName}${firstName}`
+  }
+  return [firstName, lastName].filter(Boolean).join(' ')
+}
+
 let WebsocketController
 
 export default WebsocketController = {
@@ -417,10 +426,9 @@ export default WebsocketController = {
           // consistent async behaviour
           setTimeout(callback)
         } else {
-          cursorData.name =
-            firstName && lastName
-              ? `${firstName} ${lastName}`
-              : firstName || lastName || ''
+          cursorData.first_name = firstName || ''
+          cursorData.last_name = lastName || ''
+          cursorData.name = formatFallbackName(firstName, lastName)
           ConnectedUsersManager.updateUserPosition(
             projectId,
             client.publicId,

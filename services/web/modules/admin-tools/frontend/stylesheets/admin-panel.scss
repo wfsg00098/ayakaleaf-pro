@@ -625,12 +625,11 @@
   align-items: center;
   gap: var(--spacing-02);
 
-  // core's copy button, no background; the icon in a light green, a shade
-  // darker than the Active badge's background so it stays visible
+  // Use the same themed foreground as the active filter.
   .btn,
   .btn:hover,
   .btn:focus {
-    color: var(--green-20);
+    color: var(--content-positive-themed);
     text-decoration: none;
   }
 

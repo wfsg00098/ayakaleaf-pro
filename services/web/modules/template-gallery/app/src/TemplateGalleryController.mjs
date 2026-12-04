@@ -37,6 +37,7 @@ async function createTemplateFromProject(req, res, next) {
       projectId: req.params.Project_id,
       userId,
       templateSource: req.body,
+      languageCode: req.language,
     })
     if (result.conflict) {
       const ownerName = (result.templateOwnerName === 'you') ? t('you') : result.templateOwnerName
@@ -118,7 +119,7 @@ async function editTemplate(req, res, next) {
       const userId = SessionManager.getLoggedInUserId(req.session)
       const ownerName = (ownerId === userId)
         ? t('you')
-        : await getUserName(ownerId) || t('unknown')
+        : (await getUserName(ownerId, req.language)) || t('unknown')
       const message = t(error.message, { x: ownerName })
       return res.status(409).json({ message })
     }

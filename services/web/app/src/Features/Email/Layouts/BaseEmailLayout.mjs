@@ -1,5 +1,6 @@
 import _ from 'lodash'
 import settings from '@overleaf/settings'
+import { emailLanguage, localizeEmail } from '../EmailLocalization.mjs'
 import { fontFamily, colors } from '../emailStyles.mjs'
 
 const _isSaas = settings.env === 'saas'
@@ -42,9 +43,9 @@ if (_isSaas && _imageBase) {
 
 const _customFooter = settings.email?.template?.customFooter || ''
 
-export default _.template(`\
+const render = _.template(`\
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<html xmlns="http://www.w3.org/1999/xhtml" lang="<%= locale %>" xml:lang="<%= locale %>">
 <head>
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -132,7 +133,7 @@ export default _.template(`\
           <!-- Footer tagline -->
           <tr>
             <td align="center" style="padding: 0 0 48px 0;">
-              ${_taglineHtml}
+              <%= tagline %>
             </td>
           </tr>
 
@@ -167,3 +168,12 @@ export default _.template(`\
 </body>
 </html>\
 `)
+
+export default function BaseEmailLayout(opts) {
+  const locale = emailLanguage(opts.languageCode)
+  const tagline =
+    locale === 'zh-CN' && _taglineHtml
+      ? localizeEmail(opts, 'The home of scientific and technical writing')
+      : _taglineHtml
+  return render({ ...opts, locale, tagline })
+}

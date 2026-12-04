@@ -14,6 +14,7 @@ import EmailHelper from '../Helpers/EmailHelper.mjs'
 import Errors from '../Errors/Errors.js'
 import { callbackify, callbackifyMultiResult } from '@overleaf/promise-utils'
 import NotificationsBuilder from '../Notifications/NotificationsBuilder.mjs'
+import { formatUserName } from '../User/UserName.mjs'
 
 const { ObjectId } = mongodb
 
@@ -29,7 +30,13 @@ async function getInvite(token) {
   return { invite, subscription }
 }
 
-async function createInvite(teamManagerId, subscription, email, auditLog) {
+async function createInvite(
+  teamManagerId,
+  subscription,
+  email,
+  auditLog,
+  languageCode
+) {
   email = EmailHelper.parseEmail(email)
   if (!email) {
     throw new Error('invalid email')
@@ -37,7 +44,13 @@ async function createInvite(teamManagerId, subscription, email, auditLog) {
   const teamManager = await UserGetter.promises.getUser(teamManagerId)
 
   await _removeLegacyInvite(subscription.id, email)
-  return _createInvite(subscription, email, teamManager, auditLog)
+  return _createInvite(
+    subscription,
+    email,
+    teamManager,
+    auditLog,
+    languageCode
+  )
 }
 
 async function importInvite(subscription, inviterName, email, token, sentAt) {
@@ -175,7 +188,13 @@ async function createTeamInvitesForLegacyInvitedEmail(email) {
   )
 }
 
-async function _createInvite(subscription, email, inviter, auditLog) {
+async function _createInvite(
+  subscription,
+  email,
+  inviter,
+  auditLog,
+  languageCode
+) {
   const { domainCaptureEnabled, managedUsersEnabled } = subscription
   const { possible, reason } = await _checkIfInviteIsPossible(
     subscription,
@@ -229,7 +248,7 @@ async function _createInvite(subscription, email, inviter, auditLog) {
     }
   }
 
-  const inviterName = _getInviterName(inviter)
+  const inviterName = _getInviterName(inviter, languageCode)
   let invite = subscription.teamInvites.find(invite => invite.email === email)
 
   if (invite) {
@@ -329,6 +348,7 @@ async function _createInvite(subscription, email, inviter, auditLog) {
       inviter,
       acceptInviteUrl,
       appName: settings.appName,
+      languageCode,
     }
 
     if (user) {
@@ -348,6 +368,7 @@ async function _createInvite(subscription, email, inviter, auditLog) {
       inviter,
       acceptInviteUrl,
       appName: settings.appName,
+      languageCode,
     }
     await EmailHandler.promises.sendEmail('verifyEmailToJoinTeam', opts)
   }
@@ -435,15 +456,9 @@ async function _checkIfInviteIsPossible(subscription, email) {
   }
 }
 
-function _getInviterName(inviter) {
-  let inviterName
-  if (inviter.first_name && inviter.last_name) {
-    inviterName = `${inviter.first_name} ${inviter.last_name} (${inviter.email})`
-  } else {
-    inviterName = inviter.email
-  }
-
-  return inviterName
+function _getInviterName(inviter, languageCode) {
+  const name = formatUserName(inviter, languageCode)
+  return name ? `${name} (${inviter.email})` : inviter.email
 }
 
 export default {

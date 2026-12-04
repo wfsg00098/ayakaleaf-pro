@@ -2,6 +2,7 @@ extends ../../../../../app/views/layout-marketing
 include ../../../../../app/views/_mixins/recaptcha
 
 block vars
+	- themedSitePage = true
 	- isWebsiteRedesign = true
 	- suppressNavbarRight = true
 
@@ -27,7 +28,7 @@ block content
 		.container
 			.row
 				.col-md-8.col-lg-6.col-xl-5.mx-auto
-					.card.rounded-4.border-0.shadow.bg-white
+					.card.rounded-4.border-0.shadow
 						.card-body.ciam-enabled.p-4.p-sm-5
 							h1.pb-3 #{translate("register")}
 							form(
@@ -50,7 +51,7 @@ block content
 								.form-group.form-group-ds
 									label(for='emailField') #{translate("email")}
 									input.form-control.form-control-ds.form-control-lg(
-										aria-label="email"
+										aria-label=translate("email")
 										type='email',
 										name='email',
 										placeholder=translate("email"),
@@ -62,7 +63,7 @@ block content
 									.form-group.form-group-ds
 										label(for='passwordField') #{translate("password")}
 										input.form-control.form-control-ds.form-control-lg(
-											aria-label="password"
+											aria-label=translate("password")
 											type="password",
 											name="password",
 											placeholder=translate("password"),

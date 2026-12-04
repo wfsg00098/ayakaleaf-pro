@@ -472,9 +472,15 @@ const _ProjectController = {
     const project = await (template === 'example'
       ? ProjectCreationHandler.promises.createExampleProject(
           userId,
-          projectName
+          projectName,
+          {},
+          req.language
         )
-      : ProjectCreationHandler.promises.createBasicProject(userId, projectName))
+      : ProjectCreationHandler.promises.createBasicProject(
+          userId,
+          projectName,
+          req.language
+        ))
 
     ProjectAuditLogHandler.addEntryIfManagedInBackground(
       project._id,

@@ -1,7 +1,7 @@
 const SYSTEM_THEME_USER_CUTOFF_DATE = new Date(Date.UTC(2026, 2, 2, 12, 0, 0)) // 12pm GMT on March 2, 2026
 
 function getOverallTheme(user) {
-  if (user.ace.overallTheme != null) {
+  if (user.ace?.overallTheme != null) {
     return user.ace.overallTheme
   }
 
@@ -76,5 +76,6 @@ async function buildUserSettings(_req, _res, user) {
 
 export default {
   buildUserSettings,
+  getOverallTheme,
   getInitialTheme,
 }

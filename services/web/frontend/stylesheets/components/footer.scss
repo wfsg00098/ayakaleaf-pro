@@ -15,69 +15,39 @@ $footer-width-delta: 320px;
   --cookie-banner-link: var(--link-ui-dark);
 }
 
-@mixin footer-pre-redesign {
-  --footer-background: var(--bg-dark-primary);
-  --footer-content: var(--content-secondary-dark);
-  --footer-link: var(--content-secondary-dark);
-  --footer-logo-url: url('../../../frontend/js/shared/svgs/overleaf-green.svg');
-}
-
-@mixin footer-light {
-  --footer-background: var(--bg-light-secondary);
-  --footer-content: var(--content-primary);
-  --footer-link: var(--content-primary);
-  --footer-logo-url: url('../../../frontend/js/shared/svgs/overleaf-green.svg');
-}
-
-@mixin footer-dark {
-  --footer-background: var(--bg-dark-primary);
-  --footer-content: var(--content-primary-dark);
-  --footer-link: var(--content-placeholder-dark);
-  --footer-logo-url: url('../../../frontend/js/shared/svgs/overleaf-white.svg');
-}
-
-@mixin socials-light {
-  --facebook-logo-background: #0866ff;
-  --facebook-logo-path: transparent;
-  --x-logo-path: #000;
-  --linkedin-logo-background: #2867b2;
-  --linkedin-logo-path: #fff;
-}
-
-@mixin socials-dark {
-  --facebook-logo-background: #fff;
-  --facebook-logo-path: transparent;
-  --x-logo-path: #fff;
-  --linkedin-logo-background: #fff;
-  --linkedin-logo-path: #000;
-}
-
 :root {
-  .fat-footer {
-    @include footer-pre-redesign;
-  }
-
   .cookie-banner {
     @include cookie-banner-light;
-  }
-
-  .website-redesign-fat-footer,
-  .website-redesign .fat-footer {
-    @include footer-light;
-    @include socials-light;
   }
 
   @include theme('default') {
     .cookie-banner {
       @include cookie-banner-dark;
     }
-
-    .website-redesign-fat-footer,
-    .website-redesign .fat-footer {
-      @include footer-dark;
-      @include socials-dark;
-    }
   }
+}
+
+:root,
+[data-theme='default'] {
+  --footer-background-color: var(--bg-dark-primary);
+  --footer-link: var(--content-placeholder-dark);
+  --footer-logo-url: url('../../../frontend/js/shared/svgs/overleaf-white.svg');
+  --footer-monochrome-logo-filter: invert(1);
+  --facebook-logo-background: #fff;
+  --x-logo-path: #fff;
+  --linkedin-logo-background: #fff;
+  --linkedin-logo-path: #000;
+}
+
+@include theme('light') {
+  --footer-background-color: var(--bg-light-secondary);
+  --footer-link: var(--content-primary);
+  --footer-logo-url: url('../../../frontend/js/shared/svgs/overleaf-green.svg');
+  --footer-monochrome-logo-filter: none;
+  --facebook-logo-background: #0866ff;
+  --x-logo-path: #000;
+  --linkedin-logo-background: #2867b2;
+  --linkedin-logo-path: #fff;
 }
 
 @mixin footer-container-up($bp) {
@@ -133,14 +103,19 @@ $footer-width-delta: 320px;
 }
 
 footer.site-footer {
-  --link-color: var(--link-web);
-  --link-hover-color: var(--link-web-hover);
-  --link-visited-color: var(--link-web-visited);
+  --link-color: var(--link-web-themed);
+  --link-hover-color: var(--link-web-hover-themed);
+  --link-visited-color: var(--link-web-visited-themed);
   --link-text-decoration: none;
   --link-hover-text-decoration: underline;
 
-  background-color: var(--bg-light-primary);
-  border-top: 1px solid var(--border-primary-dark);
+  color: var(--content-primary-themed);
+  background-color: var(--bg-primary-themed);
+  border-top: 1px solid var(--border-divider-themed);
+
+  .text-muted {
+    --content-disabled: var(--content-secondary-themed);
+  }
 
   @include body-sm;
 
@@ -195,21 +170,12 @@ footer.site-footer {
   }
 }
 
-.language-picker .dropdown-menu {
-  .dropdown-item {
-    &.active {
-      color: var(--green-70);
-    }
-
-    &:hover {
-      text-decoration: none;
-    }
-  }
+.language-picker .dropdown-menu .dropdown-item:hover {
+  text-decoration: none;
 }
 
 .fat-footer {
-  --footer-text-color: var(--footer-content);
-  --footer-background-color: var(--footer-background);
+  --footer-text-color: var(--content-primary-themed);
   --link-color: var(--footer-link);
   --link-hover-color: var(--footer-link);
   --link-visited-color: var(--footer-link);
@@ -245,7 +211,7 @@ footer.site-footer {
     display: block;
     height: 37px;
     width: 130px;
-    background-image: url('../../../public/img/ol-brand/overleaf-white.svg');
+    background-image: var(--footer-logo-url);
     background-size: contain;
     background-repeat: no-repeat;
     background-position: left center;
@@ -274,8 +240,6 @@ footer.site-footer {
   }
 
   .fat-footer-base {
-    color: var(--content-disabled);
-
     @include body-sm;
 
     #language-picker-toggle {
@@ -300,25 +264,26 @@ footer.site-footer {
 
   .fat-footer-social {
     &.x-logo svg path {
-      fill: var(--footer-text-color);
-    }
-
-    &.facebook-logo svg,
-    &.linkedin-logo svg {
-      path.background {
-        fill: var(--footer-text-color);
-      }
+      fill: var(--x-logo-path);
     }
 
     &.facebook-logo svg {
       path.text {
         fill: transparent;
       }
+
+      path.background {
+        fill: var(--facebook-logo-background);
+      }
     }
 
     &.linkedin-logo svg {
       path.text {
-        fill: var(--footer-background-color);
+        fill: var(--linkedin-logo-path);
+      }
+
+      path.background {
+        fill: var(--linkedin-logo-background);
       }
     }
   }
@@ -488,60 +453,14 @@ footer.site-footer {
 
 .website-redesign-fat-footer,
 .website-redesign .fat-footer {
-  --footer-text-color: var(--footer-content);
-
   .fat-footer-container {
     @include footer-container-down(sm) {
       margin: var(--spacing-11) 0;
     }
   }
 
-  &.fat-footer {
-    background: var(--footer-background);
-
-    h2 {
-      font-weight: 400;
-    }
-
-    .fat-footer-base {
-      color: var(--footer-content);
-
-      #language-picker-toggle {
-        color: inherit;
-      }
-    }
-
-    // This is duplication of fill colours in the SVGs themselves. This could be fixed by using :has() but that's not
-    // supported in older versions of browsers and these logos need to be correct.
-    .fat-footer-social {
-      &.x-logo svg path {
-        fill: var(--x-logo-path);
-      }
-
-      &.facebook-logo svg {
-        path.text {
-          fill: var(--facebook-logo-path);
-        }
-
-        path.background {
-          fill: var(--facebook-logo-background);
-        }
-      }
-
-      &.linkedin-logo svg {
-        path.text {
-          fill: var(--linkedin-logo-path);
-        }
-
-        path.background {
-          fill: var(--linkedin-logo-background);
-        }
-      }
-    }
-  }
-
-  .footer-brand {
-    background-image: var(--footer-logo-url);
+  &.fat-footer h2 {
+    font-weight: 400;
   }
 
   @include footer-container-down(sm) {

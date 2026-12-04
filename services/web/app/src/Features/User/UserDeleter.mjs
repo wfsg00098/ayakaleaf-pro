@@ -16,6 +16,7 @@ import Modules from '../../infrastructure/Modules.mjs'
 import Errors from '../Errors/Errors.js'
 import OnboardingDataCollectionManager from '../OnboardingDataCollection/OnboardingDataCollectionManager.mjs'
 import EmailHandler from '../Email/EmailHandler.mjs'
+import { emailText } from '../Email/EmailLocalization.mjs'
 import Features from '../../infrastructure/Features.mjs'
 
 export default {
@@ -170,10 +171,11 @@ async function ensureCanDeleteUser(user) {
 }
 
 async function _sendDeleteEmail(user, force) {
+  const t = emailText()
   const emailOptions = {
     to: user.email,
-    action: 'account deleted',
-    actionDescribed: 'your Overleaf account was deleted',
+    action: t`account deleted`,
+    actionDescribed: t`your Overleaf account was deleted`,
   }
   try {
     await EmailHandler.promises.sendEmail('securityAlert', emailOptions)

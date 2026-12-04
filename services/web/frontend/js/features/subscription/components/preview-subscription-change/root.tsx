@@ -1,5 +1,5 @@
 import { useCallback, useEffect } from 'react'
-import moment from 'moment'
+import { formatDate } from '@/utils/dates'
 import { useTranslation, Trans } from 'react-i18next'
 import { SubscriptionChangePreview } from '../../../../../../types/subscription/subscription-change-preview'
 import getMeta from '@/utils/meta'
@@ -73,7 +73,7 @@ function NextPaymentDate({ preview }: { preview: SubscriptionChangePreview }) {
     <div className="mt-5">
       <Trans
         i18nKey="the_next_payment_will_be_collected_on"
-        values={{ date: moment(preview.nextInvoice.date).format('LL') }}
+        values={{ date: formatDate(preview.nextInvoice.date, 'LL') }}
         components={{ strong: <strong /> }}
         shouldUnescape
         tOptions={{ interpolation: { escapeValue: true } }}
@@ -321,7 +321,7 @@ function PreviewSubscriptionChange() {
       <div className="mt-5">
         <Trans
           i18nKey="this_total_reflects_the_amount_due_until"
-          values={{ date: moment(preview.nextInvoice.date).format('LL') }}
+          values={{ date: formatDate(preview.nextInvoice.date, 'LL') }}
           components={{ strong: <strong /> }}
           shouldUnescape
           tOptions={{ interpolation: { escapeValue: true } }}

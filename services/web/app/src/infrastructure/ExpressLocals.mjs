@@ -13,6 +13,7 @@ import PackageVersions from './PackageVersions.js'
 import Modules from './Modules.mjs'
 import Errors from '../Features/Errors/Errors.js'
 import AdminAuthorizationHelper from '../Features/Helpers/AdminAuthorizationHelper.mjs'
+import { localizedDateFormat } from '../Features/Helpers/DateDisplayFormat.mjs'
 import { addOptionalCleanupHandlerAfterDrainingConnections } from './GracefulShutdown.mjs'
 import { sanitizeSessionUserForFrontEnd } from './FrontEndUser.mjs'
 import { expressify } from '@overleaf/promise-utils'
@@ -175,6 +176,11 @@ export default async function (webRouter, privateApiRouter, publicApiRouter) {
     res.locals.lib = PackageVersions.lib
 
     res.locals.moment = moment
+    res.locals.formatUtcDateTime = date => {
+      const language = req.language ?? Settings.i18n.defaultLng ?? 'en'
+      const format = localizedDateFormat('Do MMM YYYY, h:mm a', language)
+      return `${moment.utc(date).locale(language).format(format)} UTC`
+    }
 
     res.locals.buildStylesheetPath = function (cssFileName) {
       return staticFilesBase + webpackManifest[cssFileName]

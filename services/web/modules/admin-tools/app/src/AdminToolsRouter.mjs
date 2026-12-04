@@ -1,6 +1,7 @@
 import logger from '@overleaf/logger'
 import AuthenticationController from '../../../../app/src/Features/Authentication/AuthenticationController.mjs'
 import AuthorizationMiddleware from '../../../../app/src/Features/Authorization/AuthorizationMiddleware.mjs'
+import { loadSitePageTheme } from '../../../../app/src/infrastructure/SitePageTheme.mjs'
 import AdminProjectController from './AdminProjectController.mjs'
 import AdminUserController from './AdminUserController.mjs'
 
@@ -18,12 +19,22 @@ export default {
     ]
 
     // the user list
-    webRouter.get('/admin/user', admin, AdminUserController.usersPage)
+    webRouter.get(
+      '/admin/user',
+      admin,
+      loadSitePageTheme,
+      AdminUserController.usersPage
+    )
     webRouter.get('/admin/users/list', admin, AdminUserController.usersJson)
     webRouter.post('/admin/user/create', admin, AdminUserController.createUser)
 
     // a user's page
-    webRouter.get('/admin/user/:userId', admin, AdminUserController.userPage)
+    webRouter.get(
+      '/admin/user/:userId',
+      admin,
+      loadSitePageTheme,
+      AdminUserController.userPage
+    )
     webRouter.get(
       '/admin/user/:userId/projects/list',
       admin,
@@ -99,7 +110,12 @@ export default {
 
     // every project of the site, where the core navbar's "Project/Object
     // Lookup" links, and the templates of the gallery
-    webRouter.get('/admin/project', admin, AdminProjectController.projectsPage)
+    webRouter.get(
+      '/admin/project',
+      admin,
+      loadSitePageTheme,
+      AdminProjectController.projectsPage
+    )
     webRouter.get(
       '/admin/projects/list',
       admin,
@@ -120,6 +136,7 @@ export default {
     webRouter.get(
       '/admin/project/:projectId',
       admin,
+      loadSitePageTheme,
       AdminProjectController.projectPage
     )
     webRouter.get(

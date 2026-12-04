@@ -18,6 +18,7 @@ import Notification from '@/shared/components/notification'
 import OLFormControl from '@/shared/components/ol/ol-form-control'
 import OLFormLabel from '@/shared/components/ol/ol-form-label'
 import { sendMB } from '@/infrastructure/event-tracking'
+import { formatUserName } from '@/shared/utils/user-name'
 
 type RemoveManagedUserModalProps = {
   user: User
@@ -38,9 +39,7 @@ export default function RemoveManagedUserModal({
   >()
   const [suppliedEmail, setSuppliedEmail] = useState<string>()
   const shouldEnableRemoveUserButton = suppliedEmail === user.email
-  const userFullName = user.last_name
-    ? `${user.first_name || ''} ${user.last_name || ''}`
-    : user.first_name
+  const userFullName = formatUserName(user)
 
   const handleReleaseUserSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()

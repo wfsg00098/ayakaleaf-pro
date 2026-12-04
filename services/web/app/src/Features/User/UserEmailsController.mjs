@@ -6,6 +6,7 @@ import UserGetter from './UserGetter.mjs'
 import UserUpdater from './UserUpdater.mjs'
 import UserSessionsManager from './UserSessionsManager.mjs'
 import EmailHandler from '../Email/EmailHandler.mjs'
+import { emailText } from '../Email/EmailLocalization.mjs'
 import EmailHelper from '../Helpers/EmailHelper.mjs'
 import UserEmailsConfirmationHandler from './UserEmailsConfirmationHandler.mjs'
 import InstitutionsAPI from '../Institutions/InstitutionsAPI.mjs'
@@ -44,13 +45,14 @@ const resendConfirmCodeRateLimiter = new RateLimiter(
 )
 
 async function _sendSecurityAlertEmail(user, email) {
+  const t = emailText()
   const emailOptions = {
     to: user.email,
-    actionDescribed: `a secondary email address has been added to your account ${user.email}`,
+    actionDescribed: t`a secondary email address has been added to your account ${user.email}`,
     message: [
-      `<span style="display:inline-block;padding: 0 20px;width:100%;">Added: <br/><b>${email}</b></span>`,
+      t`<span style="display:inline-block;padding: 0 20px;width:100%;">Added: <br/><b>${email}</b></span>`,
     ],
-    action: 'secondary email address added',
+    action: t`secondary email address added`,
   }
   await EmailHandler.promises.sendEmail('securityAlert', emailOptions)
 }

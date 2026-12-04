@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import classnames from 'classnames'
-import { formatDate, fromNowDate } from '@/utils/dates'
+import { formatDate, fromNowDate, usesChineseDates } from '@/utils/dates'
+import { formatUserName } from '@/shared/utils/user-name'
 import OLTable, { TableContainer } from '@/shared/components/ol/ol-table'
 import OLFormCheckbox from '@/shared/components/ol/ol-form-checkbox'
 import { getOptions } from '../meta'
@@ -39,7 +40,7 @@ function SortableHeader({
     ? query.order === 'asc'
       ? 'desc'
       : 'asc'
-    : sortBy === 'name' || sortBy === 'email'
+    : ['name', 'email', 'signUpDate'].includes(sortBy)
       ? 'asc'
       : 'desc'
   return (
@@ -171,7 +172,14 @@ export function StatusBadge({ user }: { user: AdminUser }) {
 
 export function RelativeDate({ date }: { date?: string }) {
   if (!date) return <span className="admin-panel-muted">—</span>
-  return <span title={formatDate(date)}>{fromNowDate(date)}</span>
+  const absolute = formatDate(date)
+  const relative = fromNowDate(date)
+  const showAbsolute = usesChineseDates()
+  return (
+    <time dateTime={date} title={showAbsolute ? relative : absolute}>
+      {showAbsolute ? absolute : relative}
+    </time>
+  )
 }
 
 // Columns as the window narrows: below 768px only the user and the actions,
@@ -231,7 +239,7 @@ function UserRow({
 }) {
   const { t } = useTranslation()
   const { sessionUserId } = getOptions()
-  const name = [user.firstName, user.lastName].filter(Boolean).join(' ')
+  const name = formatUserName(user)
   const matchedEmails = user.matchedEmails ?? []
   const primaryBadge = matchedEmails.length > 0 && <PrimaryBadge />
 

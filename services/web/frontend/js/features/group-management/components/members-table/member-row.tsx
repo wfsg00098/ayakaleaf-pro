@@ -1,4 +1,4 @@
-import moment from 'moment'
+import { formatDate } from '@/utils/dates'
 import { type Dispatch, type SetStateAction } from 'react'
 import { useTranslation } from 'react-i18next'
 import { User } from '../../../../../../types/group-management/user'
@@ -12,6 +12,7 @@ import OLTooltip from '@/shared/components/ol/ol-tooltip'
 import OLTag from '@/shared/components/ol/ol-tag'
 import MaterialIcon from '@/shared/components/material-icon'
 import classnames from 'classnames'
+import { formatUserName } from '@/shared/utils/user-name'
 
 type ManagedUserRowProps = {
   user: User
@@ -83,7 +84,7 @@ export default function MemberRow({
           'text-muted': user.invite,
         })}
       >
-        {user.first_name} {user.last_name}
+        {formatUserName(user)}
       </td>
       <td
         className={classnames('cell-last-active', {
@@ -91,7 +92,7 @@ export default function MemberRow({
         })}
       >
         {user.last_active_at
-          ? moment(user.last_active_at).format('Do MMM YYYY')
+          ? formatDate(user.last_active_at, 'Do MMM YYYY')
           : 'N/A'}
       </td>
       {groupSSOActive && (

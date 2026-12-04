@@ -64,7 +64,7 @@ export default {
       return res.status(400).json({
         message: {
           type: 'error',
-          text: invalidEmail.message,
+          text: req.i18n.translate('email_address_is_invalid'),
         }
       })
     }
@@ -72,7 +72,7 @@ export default {
     const domain = EmailHelper.getDomain(email)
     if (domain == null || !isAllowedDomain(domain)) {
       return res.status(400).json({
-        message: 'Email domain not allowed for registration',
+        message: req.i18n.translate('registration_email_domain_not_allowed'),
       })
     }
 
@@ -84,13 +84,14 @@ export default {
     )
     UserRegistrationHandler.registerNewUserAndSendActivationEmail(
       email,
+      req.language,
       (error, user, setNewPasswordUrl) => {
         if (error != null) {
           return next(error)
         }
         if (!existing) logAccountCreated(req, user)
         return res.status(200).json({
-          message: 'Registration successful. Please check your email to activate your account.',
+          message: req.i18n.translate('registration_activation_email_sent'),
         })
       }
     )
@@ -109,7 +110,7 @@ export default {
       return res.status(400).json({
         message: {
           type: 'error',
-          text: invalidEmail.message,
+          text: req.i18n.translate('email_address_is_invalid'),
         }
       })
     }
@@ -117,10 +118,10 @@ export default {
     const invalidPassword = AuthenticationManager.validatePassword(password, email)
     if (invalidPassword) {
       return res.status(400).json({
-        message: {
-          type: 'error',
-          text: invalidPassword.message,
-        }
+        message: AuthenticationManager.getMessageForInvalidPasswordError(
+          invalidPassword,
+          req
+        ),
       })
     }
 
@@ -137,7 +138,7 @@ export default {
         message: {
           type: 'error',
           key: 'password-must-be-strong',
-          text: 'This password has been seen in a data breach and cannot be used. Please choose a different password.',
+          text: req.i18n.translate('registration_password_breached'),
         }
       })
     }
@@ -153,9 +154,11 @@ export default {
       (error, user) => {
         if (error != null) {
           logger.debug({ err: error }, 'error registering user')
-          // Sets like "Email already in use" are communicated back to the client
           return res.status(400).json({
-            message: error.message,
+            message:
+              error.message === 'EmailAlreadyRegistered'
+                ? req.i18n.translate('email_already_registered')
+                : req.i18n.translate('error_performing_request'),
           })
         }
 

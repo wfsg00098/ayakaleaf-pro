@@ -28,6 +28,23 @@ describe('EmailBuilder', function () {
     ctx.EmailBuilder = (await import(MODULE_PATH)).default
   })
 
+  it('localizes an activation email without changing the link', function (ctx) {
+    const setNewPasswordUrl = `${ctx.settings.siteUrl}/user/activate?token=token&user_id=user`
+    const email = ctx.EmailBuilder.buildEmail('registered', {
+      to: 'example@overleaf.com',
+      setNewPasswordUrl,
+      languageCode: 'zh-CN',
+    })
+    const dom = cheerio.load(email.html)
+    expect(email.subject).to.equal('激活您的 testApp 账户')
+    expect(dom('html').attr('lang')).to.equal('zh-CN')
+    const activationLink = dom('a:contains("设置密码")').attr('href')
+    expect(activationLink).to.equal(setNewPasswordUrl)
+    expect(email.html).to.contain('请将下面的链接复制到浏览器地址栏')
+    expect(email.text).to.contain(`设置密码: ${setNewPasswordUrl}`)
+    expect(email.text).to.contain('testApp 团队')
+  })
+
   describe('projectInvite', function () {
     beforeEach(function (ctx) {
       ctx.opts = {
@@ -1561,6 +1578,15 @@ describe('EmailBuilder', function () {
       expect(email.subject).to.not.contain('undefined')
       expect(email.html).to.not.contain('undefined')
       expect(email.text).to.not.contain('undefined')
+    })
+
+    it('formats the requester name for a Chinese locale', function (ctx) {
+      ctx.opts.languageCode = 'zh-CN'
+      ctx.opts.requester.first_name = '三'
+      ctx.opts.requester.last_name = '张'
+      const email = ctx.EmailBuilder.buildEmail('accessRequest', ctx.opts)
+      expect(email.subject).to.contain('张三 (req@example.com)')
+      expect(email.text).to.contain('张三 (req@example.com)')
     })
   })
 

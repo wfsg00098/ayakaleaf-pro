@@ -13,6 +13,7 @@ import { fetchStreamWithResponse } from '@overleaf/fetch-utils'
 import { Template } from './models/Template.mjs'
 import { RecompileRequiredError, MainFileRequiredError } from './TemplateErrors.mjs'
 import { cleanHtml }  from './CleanHtml.mjs'
+import { formatUserName } from '../../../../app/src/Features/User/UserName.mjs'
 
 const TIMEOUT = 30000
 
@@ -79,7 +80,11 @@ export function validateTemplateInput(fields) {
   }
 }
 
-export async function canUserOverrideTemplate(template, userId) {
+export async function canUserOverrideTemplate(
+  template,
+  userId,
+  languageCode
+) {
   const templateOwnerId = template.owner
   let templateOwnerName = 'you'
   let userIsAdmin = false
@@ -89,7 +94,8 @@ export async function canUserOverrideTemplate(template, userId) {
     logger.error({ error, userId }, 'Logged in user does not exist, strange...')
   }
   if (templateOwnerId != userId) {
-    templateOwnerName = await getUserName(templateOwnerId) || 'unknown'
+    templateOwnerName =
+      (await getUserName(templateOwnerId, languageCode)) || 'unknown'
   }
   // Reachable only after ensureUserCanManageTemplates; override authority is
   // exactly the two sanctioned sources: site admin, or the configured templates user.
@@ -97,13 +103,13 @@ export async function canUserOverrideTemplate(template, userId) {
   return { canOverride, templateOwnerName }
 }
 
-export async function getUserName(userId) {
+export async function getUserName(userId, languageCode) {
   try {
     const user = await UserGetter.promises.getUser(userId, {
       first_name: 1,
       last_name: 1,
     })
-    return ((user?.first_name || "") + " " + (user?.last_name || "")).trim()
+    return formatUserName(user, languageCode)
   } catch (error) {
     return 'unknown'
   }

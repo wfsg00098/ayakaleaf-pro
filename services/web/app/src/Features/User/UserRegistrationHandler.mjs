@@ -94,7 +94,11 @@ const UserRegistrationHandler = {
     return user
   },
 
-  async registerNewUserAndSendActivationEmail(email) {
+  /**
+   * @param {string} email
+   * @param {string} [languageCode]
+   */
+  async registerNewUserAndSendActivationEmail(email, languageCode) {
     let user
     try {
       user = await UserRegistrationHandler.registerNewUser({
@@ -124,6 +128,7 @@ const UserRegistrationHandler = {
       .sendEmail('registered', {
         to: user.email,
         setNewPasswordUrl,
+        ...(languageCode && { languageCode }),
       })
       .catch(error => {
         logger.warn({ err: error }, 'failed to send activation email')

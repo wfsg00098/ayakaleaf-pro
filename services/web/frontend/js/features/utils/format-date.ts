@@ -1,4 +1,5 @@
 import moment from 'moment'
+import { dateInDisplayLocale, formatDate } from '../../utils/dates'
 
 moment.updateLocale('en', {
   calendar: {
@@ -16,12 +17,11 @@ export function formatTime(
   format = 'h:mm a',
   utc = false
 ) {
-  const momentDate = utc ? moment.utc(date) : moment(date)
-  return momentDate.format(format)
+  return formatDate(date, format, utc)
 }
 
 export function relativeDate(date: moment.MomentInput) {
-  return moment(date).calendar()
+  return dateInDisplayLocale(date).calendar()
 }
 
 export function formatTimeBasedOnYear(date: moment.MomentInput) {

@@ -1,9 +1,11 @@
+import { formatUserName } from '@/shared/utils/user-name'
+
 export const buildName = (user: {
   first_name?: string
   last_name?: string
   email?: string
 }) => {
-  const name = [user.first_name, user.last_name].filter(Boolean).join(' ')
+  const name = formatUserName(user)
 
   if (name) {
     return name

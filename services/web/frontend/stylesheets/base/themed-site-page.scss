@@ -1,0 +1,169 @@
+body.themed-site-page {
+  --bs-body-color: var(--content-primary-themed);
+  --bs-body-bg: var(--bg-primary-themed);
+  --bs-heading-color: var(--content-primary-themed);
+  --bs-secondary-color: var(--content-secondary-themed);
+  --bs-border-color: var(--border-divider-themed);
+  --link-color: var(--link-web-themed);
+  --link-hover-color: var(--link-web-hover-themed);
+  --link-visited-color: var(--link-web-visited-themed);
+
+  .content-alt {
+    background-color: var(--bg-primary-themed);
+  }
+
+  .card {
+    --bs-card-bg: var(--bg-primary-themed);
+    --bs-card-color: var(--content-primary-themed);
+  }
+
+  .ciam-card {
+    background-color: var(--bg-primary-themed);
+  }
+
+  .git-bridge-copy {
+    background-color: var(--bg-secondary-themed);
+    color: var(--content-primary-themed);
+
+    code {
+      color: inherit;
+    }
+  }
+}
+
+body.themed-site-page[data-theme='default'] {
+  color-scheme: dark;
+
+  .navbar-default {
+    @include navbar-dark;
+  }
+
+  .table,
+  .table-container {
+    @include dark-table;
+  }
+
+  .card,
+  .ciam-card {
+    --bs-card-bg: var(--bg-secondary-themed);
+
+    background-color: var(--bg-secondary-themed);
+  }
+
+  .ol-tabs .nav-tabs-container .nav-tabs {
+    border-bottom-color: var(--border-divider-themed);
+
+    li > :is(a, button) {
+      color: var(--content-secondary-themed);
+
+      &:hover {
+        background-color: var(--bg-tertiary-themed);
+      }
+
+      &.active {
+        background-color: transparent;
+        color: var(--content-primary-themed);
+      }
+    }
+  }
+
+  .notification {
+    @include dark-notification;
+
+    --link-color: var(--link-ui-themed);
+    --link-hover-color: var(--link-ui-hover-themed);
+    --link-visited-color: var(--link-ui-visited-themed);
+  }
+
+  .text-success {
+    color: var(--content-positive-themed) !important;
+  }
+
+  .privileges-matrix-table {
+    thead,
+    tbody .section-header {
+      --bs-table-bg: var(--bg-tertiary-themed);
+    }
+  }
+
+  .ciam-enabled {
+    --ds-color-text-primary: var(--content-primary-themed);
+    --ds-color-text-secondary: var(--content-secondary-themed);
+    --ds-color-text-disabled: var(--content-disabled-themed);
+
+    a:focus-visible:not(.btn, .ciam-image-link) {
+      color: var(--ds-color-neutral-950);
+    }
+
+    .notification-ds {
+      &.notification-type-error {
+        background-color: var(--notification-bg-error);
+      }
+
+      &.notification-type-info {
+        background-color: var(--notification-bg-info);
+      }
+
+      .notification-close-btn button {
+        color: var(--content-primary-themed);
+
+        &:hover,
+        &:focus,
+        &:active {
+          background-color: var(--bg-tertiary-themed);
+        }
+      }
+    }
+
+    input.form-control.form-control-ds {
+      color: var(--content-primary-themed);
+      background-color: var(--bg-primary-themed);
+      border-color: var(--border-primary-themed);
+
+      &::placeholder {
+        color: var(--content-placeholder-themed);
+      }
+
+      &:hover {
+        border-color: var(--border-hover-themed);
+      }
+
+      &:focus {
+        border-color: var(--border-active-themed);
+      }
+
+      &:disabled {
+        color: var(--content-disabled-themed);
+        background-color: var(--bg-disabled-themed);
+        border-color: var(--border-disabled-themed);
+      }
+
+      &.is-invalid,
+      .was-validated &:invalid {
+        border-color: var(--border-danger-themed);
+      }
+    }
+
+    .btn.btn-ds.btn-primary {
+      @include ol-button-variant(
+        $color: var(--ds-color-neutral-950),
+        $background: var(--ds-color-white),
+        $hover-background: var(--ds-color-neutral-100),
+        $active-background: var(--ds-color-neutral-200),
+        $disabled-color: var(--content-disabled-themed),
+        $disabled-background: var(--bg-disabled-themed)
+      );
+    }
+
+    .btn.btn-ds.btn-secondary {
+      @include ol-button-variant(
+        $color: var(--content-primary-themed),
+        $background: var(--bg-tertiary-themed),
+        $hover-background: var(--neutral-60),
+        $active-background: var(--neutral-60),
+        $disabled-color: var(--content-disabled-themed),
+        $disabled-background: var(--bg-disabled-themed)
+      );
+    }
+  }
+}

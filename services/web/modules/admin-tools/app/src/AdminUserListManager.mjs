@@ -4,6 +4,7 @@ import { User } from '../../../../app/src/models/User.mjs'
 import { DeletedUser } from '../../../../app/src/models/DeletedUser.mjs'
 import Errors from '../../../../app/src/Features/Errors/Errors.js'
 import UserSessionsManager from '../../../../app/src/Features/User/UserSessionsManager.mjs'
+import { formatUserName } from '../../../../app/src/Features/User/UserName.mjs'
 import PersonalAccessTokenManager from '../../../oauth2-server/app/src/OAuthPersonalAccessTokenManager.mjs'
 import { GitHubSyncUserCredentials } from '../../../github-sync/app/models/githubSyncUserCredentials.mjs'
 import { GitLabSyncUserCredentials } from '../../../gitlab-sync/app/models/gitlabSyncUserCredentials.mjs'
@@ -463,7 +464,7 @@ async function getUserPage(userId) {
 // The owners of a list's rows, by id: name and email, also of a deleted owner
 // (deletedUsers keeps it until it expires), and the secondary emails of a
 // list's search that found an owner (getUserIdsMatching reads only users)
-async function ownersOf(ids, search) {
+async function ownersOf(ids, { search, languageCode } = {}) {
   const unique = _.uniqBy(ids.filter(Boolean), id => id.toString())
   const [users, deletedUsers] = await Promise.all([
     User.find(
@@ -492,7 +493,7 @@ async function ownersOf(ids, search) {
     return {
       id: id?.toString(),
       email: owner?.email,
-      name: [owner?.first_name, owner?.last_name].filter(Boolean).join(' '),
+      name: formatUserName(owner, languageCode),
       deleted: Boolean(owner?.deleted),
       matchedEmails: owner ? matchedSecondaryEmails(owner, search) : [],
     }

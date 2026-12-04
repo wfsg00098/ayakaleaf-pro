@@ -3,7 +3,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import EmailCell from "@/features/settings/components/emails/cell";
 import Button from '@/shared/components/ol/ol-button'
 
-import moment from 'moment';
+import { formatDate } from '@/utils/dates';
 
 import { getJSON, postJSON } from "@/infrastructure/fetch-json";
 import useInstanceFeatures from "@modules/instance-features/frontend/js/use-instance-features";
@@ -91,16 +91,16 @@ function LinkingGitBridgeTable() {
                             </Col>
                             <Col md={2} className="d-none d-sm-block">
                                 <EmailCell>
-                                    {moment(token.createdAt).format('Do MMM YYYY')}
+                                    {formatDate(token.createdAt, 'Do MMM YYYY')}
                                 </EmailCell>
                             </Col>
                             <Col md={2} className="d-none d-sm-block">
                                 <EmailCell>
-                                    {token.lastUsedAt == null ? "N/A" : moment(token.lastUsedAt).format('Do MMM YYYY')}
+                                    {token.lastUsedAt == null ? "N/A" : formatDate(token.lastUsedAt, 'Do MMM YYYY')}
                                 </EmailCell>
                             </Col>
                             <Col md={3} className="d-none d-sm-block">
-                                <EmailCell>{moment(token.accessTokenExpiresAt).format('Do MMM YYYY')}</EmailCell>
+                                <EmailCell>{formatDate(token.accessTokenExpiresAt, 'Do MMM YYYY')}</EmailCell>
                             </Col>
                             <Col md={1} className="d-none d-sm-block">
                                 <EmailCell>

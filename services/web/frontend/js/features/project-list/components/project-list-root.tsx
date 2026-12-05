@@ -78,7 +78,7 @@ function DefaultPageContentWrapper({ children }: { children: ReactNode }) {
 
 function ProjectListPageContent() {
   useThemedPage()
-  const { totalProjectsCount, isLoading, loadProgress } =
+  const { totalProjectsCount, isLoading, loadProgress, filter } =
     useProjectListContext()
 
   useEffect(() => {
@@ -95,7 +95,7 @@ function ProjectListPageContent() {
     return loadingComponent
   }
 
-  if (totalProjectsCount === 0) {
+  if (totalProjectsCount === 0 && filter !== 'trashed') {
     return (
       <>
         <DefaultPageContentWrapper>

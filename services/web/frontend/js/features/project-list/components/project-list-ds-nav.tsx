@@ -10,7 +10,7 @@ import NavigationDropdown from './dropdown/navigation-dropdown'
 import SortByDropdown from './dropdown/sort-by-dropdown'
 import ProjectTools from './table/project-tools/project-tools'
 import ProjectListTitle from './title/project-list-title'
-import TrashPageTabs from './trash/trash-page-tabs'
+import TrashPageTabs, { hasReferenceTrash } from './trash/trash-page-tabs'
 import LoadMore from './load-more'
 import OLCol from '@/shared/components/ol/ol-col'
 import OLRow from '@/shared/components/ol/ol-row'
@@ -46,7 +46,12 @@ export function ProjectListDsNav() {
   const isSharedWorkspaceEnabled = useFeatureFlag('shared-workspace')
 
   const selectedTag = tags.find(tag => tag._id === selectedTagId)
-  const showTrashHeader = filter === 'trashed'
+  const isTrash = filter === 'trashed'
+  const showTrashHeader = isTrash && hasReferenceTrash
+  const showEmptyState =
+    (isTrash || isSharedWorkspaceEnabled) &&
+    selectedTagId === undefined &&
+    currentFilterProjectsCount === 0
   const showNewProjectButton =
     filter !== 'shared' && filter !== 'archived' && filter !== 'trashed'
 
@@ -96,7 +101,11 @@ export function ProjectListDsNav() {
               {error ? <DashApiError /> : ''}
               <UserNotifications />
               <main aria-labelledby="main-content">
-                <div className="project-list-header-row">
+                <div
+                  className={classNames('project-list-header-row', {
+                    'd-none d-md-flex': isTrash,
+                  })}
+                >
                   {showTrashHeader ? (
                     <h1
                       id="main-content"
@@ -116,7 +125,7 @@ export function ProjectListDsNav() {
                   <div className="project-tools">
                     <div className="d-none d-md-block">
                       {selectedProjects.length === 0 ? (
-                        showTrashHeader ? null : (
+                        isTrash ? null : (
                           <CurrentPlanWidget />
                         )
                       ) : (
@@ -124,14 +133,12 @@ export function ProjectListDsNav() {
                       )}
                     </div>
                     <div className="d-md-none">
-                      {!showTrashHeader && <CurrentPlanWidget />}
+                      {!isTrash && <CurrentPlanWidget />}
                     </div>
                   </div>
                 </div>
                 {showTrashHeader && <TrashPageTabs activeTab="projects" />}
-                {isSharedWorkspaceEnabled &&
-                selectedTagId === undefined &&
-                currentFilterProjectsCount === 0 ? (
+                {showEmptyState ? (
                   <>
                     <ProjectsToolbarMobile />
                     <NoProjects

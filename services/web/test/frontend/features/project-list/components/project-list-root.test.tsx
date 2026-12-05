@@ -111,6 +111,19 @@ describe('<ProjectListRoot />', function () {
     })
   })
 
+  it('opens the project trash directly with no projects', async function () {
+    const previousUrl = window.location.href
+    window.history.replaceState(null, '', '/project/trashed')
+    try {
+      renderWithProjectListContext(<ProjectListRoot />, { projects: [] })
+      await screen.findByText('No trashed projects')
+      const welcome = screen.queryByRole('heading', { name: 'Welcome to Overleaf' })
+      expect(welcome).to.be.null
+    } finally {
+      window.history.replaceState(null, '', previousUrl)
+    }
+  })
+
   describe('project table', function () {
     beforeEach(async function () {
       const { unmount } = renderWithProjectListContext(<ProjectListRoot />, {
@@ -364,7 +377,7 @@ describe('<ProjectListRoot />', function () {
 
           await fetchMock.callHistory.flush(true)
 
-          await screen.findByText('No projects')
+          await screen.findByText('No trashed projects')
         })
 
         it('only untrashes the selected projects', async function () {
@@ -376,7 +389,7 @@ describe('<ProjectListRoot />', function () {
 
           await fetchMock.callHistory.flush(true)
 
-          expect(screen.queryByText('No projects')).to.be.null
+          expect(screen.queryByText('No trashed projects')).to.be.null
         })
 
         it('removes project from view when archiving', async function () {

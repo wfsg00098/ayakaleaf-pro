@@ -15,21 +15,25 @@ type TrashPageTabModule = {
 const trashPageTabModules: TrashPageTabModule[] =
   importOverleafModules('trashPageTabs')
 
-function TrashPageTabs({ activeTab }: { activeTab: TrashTab }) {
-  const { t } = useTranslation()
+export const hasReferenceTrash = trashPageTabModules.length > 0
 
-  const tabs: TrashPageTab[] = [
+export function getTrashPageTabs(t: TFunction): TrashPageTab[] {
+  return [
     { key: 'projects', label: t('projects'), href: '/project/trashed' },
     ...trashPageTabModules.map(({ import: getTab }) => getTab.default(t)),
   ]
+}
 
-  if (tabs.length < 2) {
+function TrashPageTabs({ activeTab }: { activeTab: TrashTab }) {
+  const { t } = useTranslation()
+
+  if (!hasReferenceTrash) {
     return null
   }
 
   return (
     <nav className="trash-page-tabs" aria-label={t('trash')}>
-      {tabs.map(tab => {
+      {getTrashPageTabs(t).map(tab => {
         const active = tab.key === activeTab
         return (
           <a

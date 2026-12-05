@@ -12,6 +12,7 @@ import { DsNavOverleafLogo } from '@/shared/components/sidebar/ds-nav-overleaf-l
 import { useProjectListContext } from '@/features/project-list/context/project-list-context'
 import importOverleafModules from '../../../../../macros/import-overleaf-module.macro'
 import { ActivePage } from '../../util/navigation-state'
+import { hasReferenceTrash } from '../trash/trash-page-tabs'
 
 function SidebarDsNav({
   activePage,
@@ -61,7 +62,9 @@ function SidebarDsNav({
         },
       })}
     >
-      {(activePage === 'library' || isTrashActive) && <DsNavOverleafLogo />}
+      {(activePage === 'library' || (isTrashActive && hasReferenceTrash)) && (
+        <DsNavOverleafLogo />
+      )}
       <nav
         className="flex-grow flex-shrink"
         aria-label={t('project_categories_tags')}

@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import classnames from 'classnames'
-import { formatDate, fromNowDate, usesChineseDates } from '@/utils/dates'
+import { formatDate, fromNowDate } from '@/utils/dates'
 import { formatUserName } from '@/shared/utils/user-name'
 import OLTable, { TableContainer } from '@/shared/components/ol/ol-table'
 import OLFormCheckbox from '@/shared/components/ol/ol-form-checkbox'
@@ -172,12 +172,9 @@ export function StatusBadge({ user }: { user: AdminUser }) {
 
 export function RelativeDate({ date }: { date?: string }) {
   if (!date) return <span className="admin-panel-muted">—</span>
-  const absolute = formatDate(date)
-  const relative = fromNowDate(date)
-  const showAbsolute = usesChineseDates()
   return (
-    <time dateTime={date} title={showAbsolute ? relative : absolute}>
-      {showAbsolute ? absolute : relative}
+    <time dateTime={date} title={formatDate(date)}>
+      {fromNowDate(date)}
     </time>
   )
 }

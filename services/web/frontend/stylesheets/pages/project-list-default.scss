@@ -1,3 +1,28 @@
+.thin-footer #project-list-root:has(> .project-list-react) {
+  @include full-height-stacked-page;
+
+  > .navbar-default {
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  > .project-list-react.content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding-top: 0;
+
+    > .project-list-wrapper {
+      flex: 1 0 auto;
+      min-height: 0;
+    }
+  }
+
+  > .site-footer {
+    flex-shrink: 0;
+  }
+}
+
 .project-list-react {
   --project-list-content-height: #{$fat-footer-content-height};
 
@@ -7,6 +32,9 @@
     min-height: var(--project-list-content-height);
     display: flex;
     flex-direction: column;
+    background-color: var(--bg-secondary-themed);
+    color: var(--content-primary-themed);
+    --bs-heading-color: var(--content-primary-themed);
 
     .thin-footer & {
       --project-list-content-height: #{$thin-footer-content-height};

@@ -83,11 +83,6 @@ export function ProjectListDsNav() {
       <SystemMessages />
       <DefaultNavbar
         {...navbarProps}
-        customLogo={
-          activeOverallTheme === 'dark'
-            ? navbarProps.customLogoDark
-            : navbarProps.customLogo
-        }
         overleafLogo={
           activeOverallTheme === 'dark' ? overleafLogoDark : overleafLogo
         }
@@ -184,8 +179,9 @@ export function ProjectListDsNav() {
                 )}
               </main>
             </div>
-            <Footer {...footerProps} />
+            {!footerProps.showThinFooter && <Footer {...footerProps} />}
           </div>
+          {footerProps.showThinFooter && <Footer {...footerProps} />}
           <CookieBanner />
         </div>
       </div>

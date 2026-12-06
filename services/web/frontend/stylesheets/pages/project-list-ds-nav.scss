@@ -493,6 +493,7 @@ body {
 
       .project-ds-nav-content {
         flex-grow: 1;
+        min-height: 0;
         overflow-y: auto;
         position: relative;
         background-color: var(--ds-nav-content-bg-secondary);
@@ -501,6 +502,10 @@ body {
           border-top-left-radius: var(--border-radius-large);
           border-top: 1px solid var(--border-divider-themed);
         }
+      }
+
+      > .site-footer {
+        flex-shrink: 0;
       }
 
       .cookie-banner {

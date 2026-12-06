@@ -304,9 +304,9 @@ webRouter.use((req, res, next) => {
     return next()
   }
 
-  const isWikiContent = /^\/learn(-scripts)?(\/|$)/i.test(req.path)
-  if (isWikiContent) {
-    // don't set no-cache headers on wiki content, as it's immutable and can be cached (publicly)
+  const isWikiAsset = /^\/learn-scripts(\/|$)/i.test(req.path)
+  if (isWikiAsset) {
+    // Wiki assets can be cached publicly. Rendered pages use the account theme.
     return next()
   }
 

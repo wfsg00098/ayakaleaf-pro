@@ -1,6 +1,7 @@
 doctype html
 html(lang='en')
 	- metadata = metadata || {}
+	- const themedSitePage = typeof hasFeature !== 'function' || !hasFeature('saas')
 	block vars
 
 	head
@@ -19,4 +20,8 @@ html(lang='en')
 
 		block meta
 
-	block body
+	body.full-height(
+		class={'themed-site-page': themedSitePage}
+		data-theme=!themedSitePage || sitePageTheme === 'light' ? 'light' : sitePageTheme === 'dark' ? 'default' : undefined
+	)
+		block content

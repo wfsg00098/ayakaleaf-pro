@@ -1,7 +1,7 @@
 .wiki {
-  --link-color: var(--link-web);
-  --link-hover-color: var(--link-web-hover);
-  --link-visited-color: var(--link-web-visited);
+  --link-color: var(--link-web-themed);
+  --link-hover-color: var(--link-web-hover-themed);
+  --link-visited-color: var(--link-web-visited-themed);
   --link-text-decoration: none;
   --link-hover-text-decoration: underline;
 
@@ -49,7 +49,7 @@
     th,
     td {
       padding: var(--spacing-03) var(--spacing-05);
-      border-bottom: 1px solid var(--neutral-30);
+      border-bottom: 1px solid var(--bs-border-color);
     }
 
     th {
@@ -73,7 +73,7 @@
 
     .code {
       pre {
-        background-color: var(--neutral-10);
+        background-color: var(--bs-tertiary-bg);
         border-radius: var(--border-radius-base);
         padding: var(--spacing-03);
         white-space: pre-wrap;
@@ -116,7 +116,7 @@
   .source-latex li,
   .source-latex pre {
     line-height: normal;
-    border: 0px none white;
+    border: 0;
   }
   /**
 	 * GeSHi Dynamically Generated Stylesheet
@@ -129,7 +129,7 @@
 	 */
   .latex.source-latex .imp {
     font-weight: bold;
-    color: red;
+    color: var(--content-danger-themed);
   }
   .latex.source-latex li,
   .latex.source-latex .li1 {
@@ -148,74 +148,74 @@
     vertical-align: top;
   }
   .latex.source-latex .kw1 {
-    color: #800000;
+    color: light-dark(#800000, var(--red-30));
   }
   .latex.source-latex .co1 {
-    color: #2c922c;
+    color: light-dark(#2c752c, var(--green-30));
     font-style: italic;
   }
   .latex.source-latex .es0 {
-    color: #000000;
+    color: var(--bs-body-color);
     font-weight: bold;
   }
   .latex.source-latex .sy0 {
-    color: #e02020;
+    color: light-dark(#c00000, var(--red-30));
   }
   .latex.source-latex .st0 {
-    color: #000000;
+    color: var(--bs-body-color);
   }
   .latex.source-latex .re1 {
-    color: #8020e0;
+    color: light-dark(#8020e0, #d8b4fe);
     font-weight: normal;
   }
   .latex.source-latex .re2 {
-    color: #c08020;
+    color: light-dark(#8a5a16, var(--yellow-30));
     font-weight: normal;
   }
   .latex.source-latex .re3 {
-    color: #8020e0;
+    color: light-dark(#8020e0, #d8b4fe);
     font-weight: normal;
   }
   .latex.source-latex .re4 {
-    color: #800000;
+    color: light-dark(#800000, var(--red-30));
     font-weight: normal;
   }
   .latex.source-latex .re5 {
-    color: #00008b;
+    color: light-dark(#00008b, var(--blue-30));
     font-weight: bold;
   }
   .latex.source-latex .re6 {
-    color: #800000;
+    color: light-dark(#800000, var(--red-30));
     font-weight: normal;
   }
   .latex.source-latex .re7 {
-    color: #0000d0;
+    color: light-dark(#0000d0, var(--blue-30));
     font-weight: normal;
   }
   .latex.source-latex .re8 {
-    color: #c00000;
+    color: light-dark(#c00000, var(--red-30));
     font-weight: normal;
   }
   .latex.source-latex .re9 {
-    color: #2020c0;
+    color: light-dark(#2020c0, var(--blue-30));
     font-weight: normal;
   }
   .latex.source-latex .re10 {
-    color: #800000;
+    color: light-dark(#800000, var(--red-30));
     font-weight: normal;
   }
   .latex.source-latex .re11 {
-    color: #e00000;
+    color: light-dark(#c00000, var(--red-30));
     font-weight: normal;
   }
   .latex.source-latex .re12 {
-    color: #800000;
+    color: light-dark(#800000, var(--red-30));
     font-weight: normal;
   }
   .latex.source-latex .ln-xtra,
   .latex.source-latex li.ln-xtra,
   .latex.source-latex div.ln-xtra {
-    background-color: #ffc;
+    background-color: light-dark(#ffc, var(--yellow-70));
   }
   .latex.source-latex span.xtra {
     display: block;
@@ -237,7 +237,7 @@
       margin-top: var(--spacing-05);
       white-space: pre-wrap;
       font-size: 0.8em;
-      color: var(--neutral-70);
+      color: var(--bs-secondary-color);
 
       em {
         font-weight: bold;
@@ -250,7 +250,7 @@
       text-decoration: none;
 
       .search-result-content {
-        color: var(--neutral-90);
+        color: var(--bs-body-color);
       }
 
       box-shadow: 0 2px 4px rgb(0 0 0 / 35%);

@@ -3,9 +3,10 @@ include ../_mixins/bookmarkable_tabset
 
 block vars
 	- themedSitePage = true
+	- isWebsiteRedesign = true
 
 block content
-	#main-content.content.content-alt
+	main.content.content-alt#main-content
 		.container
 			.row
 				.col-sm-12
@@ -13,16 +14,15 @@ block content
 						.card-body
 							.page-header
 								h1 Admin Panel
-							.ol-tabs(data-ol-bookmarkable-tabset)
-								.nav-tabs-container
-									ul.nav.nav-tabs.align-left(role='tablist')
-										+bookmarkable-tabset-header('system-messages', 'System Messages', true)
-										+bookmarkable-tabset-header('open-sockets', 'Open Sockets')
-										+bookmarkable-tabset-header('open-close-editor', 'Open/Close Editor')
-										if hasFeature('saas')
-											+bookmarkable-tabset-header('privileges-matrix', 'Privileges Matrix')
-											+bookmarkable-tabset-header('tpds', 'TPDS/Dropbox Management')
-											+bookmarkable-tabset-header('debug-projects', 'Debug Projects')
+							div(data-ol-bookmarkable-tabset)
+								ul.nav.admin-panel-tabs.overflow-x-auto.flex-nowrap(role='tablist')
+									+bookmarkable-tabset-header('system-messages', 'System Messages', true)
+									+bookmarkable-tabset-header('open-sockets', 'Open Sockets')
+									+bookmarkable-tabset-header('open-close-editor', 'Open/Close Editor')
+									if hasFeature('saas')
+										+bookmarkable-tabset-header('privileges-matrix', 'Privileges Matrix')
+									+bookmarkable-tabset-header('tpds', 'TPDS/Dropbox Management')
+									+bookmarkable-tabset-header('debug-projects', 'Debug Projects')
 
 								.tab-content
 									.tab-pane.active(role='tabpanel' id='system-messages')

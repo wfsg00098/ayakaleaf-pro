@@ -16,6 +16,7 @@ import AdminAuthorizationHelper from '../Features/Helpers/AdminAuthorizationHelp
 import { localizedDateFormat } from '../Features/Helpers/DateDisplayFormat.mjs'
 import { addOptionalCleanupHandlerAfterDrainingConnections } from './GracefulShutdown.mjs'
 import { sanitizeSessionUserForFrontEnd } from './FrontEndUser.mjs'
+import { applySitePageTheme } from './SitePageTheme.mjs'
 import { expressify } from '@overleaf/promise-utils'
 
 const {
@@ -102,6 +103,8 @@ export default async function (webRouter, privateApiRouter, publicApiRouter) {
     res.locals.session = req.session
     next()
   })
+
+  webRouter.use(applySitePageTheme)
 
   function addSetContentDisposition(req, res, next) {
     res.setContentDisposition = function (type, { filename }) {

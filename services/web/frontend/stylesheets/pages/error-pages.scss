@@ -20,18 +20,18 @@
     @include heading-lg;
 
     margin-bottom: var(--spacing-08);
-    color: var(--content-secondary);
+    color: var(--bs-secondary-color);
   }
 
   .error-description {
     @include heading-sm;
 
-    color: var(--content-disabled-dark);
+    color: var(--bs-secondary-color);
     margin-bottom: var(--spacing-08);
   }
 
   .error-box {
-    background-color: var(--bg-light-tertiary);
+    background-color: var(--bs-tertiary-bg);
     padding: var(--spacing-04);
     font-family: $font-family-monospace;
     margin-bottom: var(--spacing-08);

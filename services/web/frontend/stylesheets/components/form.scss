@@ -490,7 +490,7 @@
 
 .website-redesign {
   label {
-    color: $form-text-color;
+    color: var(--bs-secondary-color);
     display: inline-block;
     margin-bottom: var(--spacing-02);
     font-weight: bold;
@@ -534,7 +534,8 @@ input.form-control[type='text'],
 input.form-control[type='search'],
 input.form-control[type='number'],
 input.form-control[type='url'],
-textarea.form-control {
+textarea.form-control,
+.themed-site-page .form-control {
   color: var(--input-field-color);
   background-color: var(--input-field-bg);
   border-color: var(--input-field-border-color);
@@ -560,4 +561,10 @@ textarea.form-control {
     background-color: var(--input-field-bg);
     border-color: var(--input-border-hover);
   }
+}
+
+.themed-site-page .form-control:disabled {
+  color: var(--content-disabled-themed);
+  background-color: var(--bg-disabled-themed);
+  border-color: var(--border-disabled-themed);
 }

@@ -1,5 +1,4 @@
 import AdminController from './Features/ServerAdmin/AdminController.mjs'
-import { loadSitePageTheme } from './infrastructure/SitePageTheme.mjs'
 import ErrorController from './Features/Errors/ErrorController.mjs'
 import Features from './infrastructure/Features.mjs'
 import ProjectController from './Features/Project/ProjectController.mjs'
@@ -1117,7 +1116,6 @@ async function initialize(webRouter, privateApiRouter, publicApiRouter) {
   webRouter.get(
     '/admin',
     AuthorizationMiddleware.ensureUserIsSiteAdmin,
-    loadSitePageTheme,
     AdminController.index
   )
 

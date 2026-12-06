@@ -37,34 +37,6 @@
   padding-bottom: var(--spacing-10);
 }
 
-// the rules of 6.3's trash page tabs (.trash-page-tabs), which also hide
-// themselves on small screens, so they are not reused as they are
-.admin-panel-tabs {
-  display: flex;
-  gap: var(--spacing-06);
-  margin-bottom: var(--spacing-06);
-  border-bottom: 1px solid var(--border-divider-themed);
-
-  .admin-panel-tab {
-    padding: var(--spacing-03) var(--spacing-02);
-    margin-bottom: -1px;
-    border-bottom: 2px solid transparent;
-    color: var(--content-secondary-themed);
-    font-size: var(--font-size-03);
-    text-decoration: none;
-
-    &:hover {
-      color: var(--content-primary-themed);
-      text-decoration: none;
-    }
-
-    &.active {
-      border-bottom-color: var(--green-50);
-      color: var(--content-primary-themed);
-    }
-  }
-}
-
 .admin-panel-muted {
   color: var(--content-secondary-themed);
 }

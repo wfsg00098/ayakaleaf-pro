@@ -17,13 +17,13 @@
     display: block;
     flex-grow: 1;
     height: 1px;
-    background-color: var(--neutral-20);
+    background-color: var(--bs-border-color);
   }
 }
 
 .login-register-form {
   padding: var(--spacing-08) var(--spacing-08) 0 var(--spacing-08);
-  border-bottom: solid 1px var(--border-divider);
+  border-bottom: solid 1px var(--bs-border-color);
 
   &:last-child {
     border-bottom-width: 0;

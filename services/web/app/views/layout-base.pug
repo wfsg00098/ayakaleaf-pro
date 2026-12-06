@@ -8,7 +8,7 @@ html(
 	- metadata = metadata || {}
 	- let isWebsiteRedesign = false
 	- let isApplicationPage = false
-	- let themedSitePage = false
+	- let themedSitePage = !hasFeature('saas')
 	- let enableIeeeBranding = true
 
 	block entrypointVar
@@ -16,6 +16,9 @@ html(
 	block isApplicationPageVar
 
 	block vars
+
+	//- The dashboard and editor set their themes from their own settings.
+	- themedSitePage = themedSitePage && !initialTheme && !initialLoadingScreenTheme
 
 	head
 		include ./_metadata.pug

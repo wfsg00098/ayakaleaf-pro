@@ -49,11 +49,11 @@
       text-decoration: none;
 
       &:visited {
-        color: var(--link-web-visited);
+        color: var(--link-visited-color);
       }
 
       &:hover {
-        color: var(--link-web-hover);
+        color: var(--link-hover-color);
       }
 
       &.active {
@@ -121,7 +121,7 @@
   }
 
   .no-articles-matching {
-    color: var(--neutral-90);
+    color: var(--bs-body-color);
     font-weight: 600;
 
     @include heading-lg;
@@ -226,7 +226,7 @@
     }
 
     .caption-description {
-      color: var(--neutral-70);
+      color: var(--bs-secondary-color);
       margin-bottom: 0;
 
       @include line-clamp;
@@ -234,7 +234,7 @@
 
     .author-name {
       margin-top: var(--spacing-04);
-      color: var(--neutral-70);
+      color: var(--bs-secondary-color);
       font-weight: 600;
     }
 
@@ -260,7 +260,7 @@
     }
 
     .caption-title {
-      color: var(--neutral-90);
+      color: var(--bs-body-color);
       font-weight: 600;
 
       @include heading-md;

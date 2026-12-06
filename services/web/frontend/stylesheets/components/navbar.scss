@@ -48,7 +48,8 @@
       width: var(--navbar-brand-width);
       height: $header-height;
       padding: 0;
-      background: var(--navbar-brand-image-url) no-repeat left center;
+      background: var(--navbar-logo-light, var(--navbar-brand-image-url))
+        no-repeat left center;
       background-size: contain;
     }
 
@@ -240,7 +241,7 @@
   &:focus {
     background-color: var(--navbar-link-hover-bg);
     border: var(--spacing-01) solid var(--navbar-link-hover-color);
-    color: var(--white);
+    color: var(--navbar-link-hover-color);
     text-decoration: none;
     top: calc(($header-height - 36px) / 2); // 36px is the height of the link
   }
@@ -280,8 +281,8 @@
   --navbar-title-color: var(--content-primary-dark);
   --navbar-title-color-hover: var(--content-secondary-dark);
   --navbar-brand-image-url: var(
-    --navbar-brand-image-redesign-url,
-    url('../../../frontend/js/shared/svgs/overleaf-green.svg')
+    --navbar-brand-image-default-url,
+    url('../../../frontend/js/shared/svgs/overleaf-white.svg')
   );
   --navbar-subdued-color: var(--content-primary-dark);
   --navbar-subdued-hover-bg: var(--bg-dark-secondary);
@@ -307,16 +308,22 @@
 }
 
 .website-redesign-navbar,
-.website-redesign .navbar-default {
+.website-redesign .navbar-default,
+.themed-site-page :is(.navbar-default, .skip-to-content) {
   @include navbar-light;
 }
 
 @include theme('default') {
-  #project-list-root,
-  #library-root {
-    .website-redesign-navbar,
-    .website-redesign .navbar-default {
-      @include navbar-dark;
-    }
+  &.themed-site-page :is(.navbar-default, .skip-to-content),
+  #project-list-root .navbar-default,
+  #library-root .navbar-default {
+    @include navbar-dark;
+  }
+
+  .navbar-default .navbar-brand .navbar-logo {
+    background-image: var(
+      --navbar-logo-dark,
+      var(--navbar-logo-light, var(--navbar-brand-image-url))
+    );
   }
 }

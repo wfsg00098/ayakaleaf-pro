@@ -23,6 +23,7 @@ function DefaultNavbar(
   const {
     overleafLogo,
     customLogo,
+    customLogoDark,
     title,
     canDisplayAdminMenu,
     canDisplayAdminRedirect,
@@ -70,6 +71,7 @@ function DefaultNavbar(
               title={title}
               overleafLogo={overleafLogo}
               customLogo={customLogo}
+              customLogoDark={customLogoDark}
             />
             {enableUpgradeButton ? (
               <Button

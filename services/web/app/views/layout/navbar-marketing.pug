@@ -9,14 +9,18 @@ nav.navbar.navbar-default.navbar-main.navbar-expand-lg(
 )
 	.container-fluid.navbar-container
 		.navbar-header
-			- var customLogo = settings.nav.custom_logo_light || settings.nav.custom_logo
+			- const customLogo = settings.nav.custom_logo_light || settings.nav.custom_logo
+			- const customLogoDark = settings.nav.custom_logo_dark || settings.nav.custom_logo
 			a.navbar-brand(href='/' aria-label=settings.appName)
-				if customLogo
-					.navbar-logo(style=`background-image:url("${customLogo}")`)
+				if customLogo || customLogoDark || !nav.title
+					.navbar-logo(
+						style={
+							'--navbar-logo-light': customLogo ? `url("${customLogo}")` : undefined,
+							'--navbar-logo-dark': customLogoDark ? `url("${customLogoDark}")` : undefined,
+						}
+					)
 				if nav.title
 					.navbar-title #{nav.title}
-				if !nav.title && !customLogo
-					.navbar-logo
 
 			- var enableUpgradeButton = projectDashboardReact && usersBestSubscription && (usersBestSubscription.type === 'free' || usersBestSubscription.type === 'standalone-ai-add-on')
 			if enableUpgradeButton

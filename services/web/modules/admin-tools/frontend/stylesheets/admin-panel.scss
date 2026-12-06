@@ -37,65 +37,6 @@
   padding-bottom: var(--spacing-10);
 }
 
-body:has(> .admin-list-page) {
-  display: flex;
-  flex-direction: column;
-  min-height: 100dvh;
-}
-
-.admin-list-page.content {
-  flex: 1 0 auto;
-  min-height: 0;
-}
-
-// With room for the filters and pagination, scroll the rows within the page.
-// Short windows and pages with the full site footer can scroll normally.
-@media (min-width: 768px) and (min-height: 576px) {
-  body.thin-footer:has(> .admin-list-page) {
-    height: 100dvh;
-
-    > .site-footer {
-      flex-shrink: 0;
-    }
-  }
-
-  .thin-footer .admin-list-page {
-    &,
-    > div,
-    .admin-panel-container,
-    .tab-content,
-    .tab-pane.active,
-    .admin-panel-content {
-      display: flex;
-      flex: 1 1 auto;
-      flex-direction: column;
-      min-height: 0;
-      min-width: 0;
-    }
-
-    .admin-panel-container {
-      padding-bottom: 0;
-    }
-
-    .admin-panel-table-wrapper {
-      flex: 1 1 auto;
-      min-height: 0;
-      overflow: auto;
-
-      > .table-container {
-        overflow: visible;
-      }
-
-      thead th {
-        position: sticky;
-        top: 0;
-        z-index: 2;
-        background-color: var(--bs-table-bg);
-      }
-    }
-  }
-}
-
 // the rules of 6.3's trash page tabs (.trash-page-tabs), which also hide
 // themselves on small screens, so they are not reused as they are
 .admin-panel-tabs {
@@ -492,9 +433,6 @@ body:has(> .admin-list-page) {
 // before it by 1px, as core does between the cells of one list
 .admin-panel-pagination {
   display: flex;
-  max-width: 100%;
-  overflow-x: auto;
-  white-space: nowrap;
 
   // our lists are direct children, core's sits inside its <nav>
   > * + ul.pagination > li:first-child > button,

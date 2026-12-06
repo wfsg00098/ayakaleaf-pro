@@ -4,6 +4,8 @@ import useWaitForI18n from '@/shared/hooks/use-wait-for-i18n'
 import useBookmarkableTabSet from '@/shared/hooks/use-bookmarkable-tabset'
 import withErrorBoundary from '@/infrastructure/error-boundary'
 import { GenericErrorBoundaryFallback } from '@/shared/components/generic-error-boundary-fallback'
+import OLRow from '@/shared/components/ol/ol-row'
+import OLCol from '@/shared/components/ol/ol-col'
 import UsersPage from './components/users-page'
 import LicenseTab from './components/license-tab'
 
@@ -41,7 +43,11 @@ function AdminUsersRoot() {
 
   return (
     <div className="container-fluid admin-panel-container">
-      <AdminUsersTabs />
+      <OLRow>
+        <OLCol xl={{ span: 10, offset: 1 }}>
+          <AdminUsersTabs />
+        </OLCol>
+      </OLRow>
     </div>
   )
 }
